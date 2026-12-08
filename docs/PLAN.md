@@ -12,14 +12,14 @@
 
 ## 0. Tiến độ hiện tại (cập nhật 2026-12-08)
 
-**Tổng quan:** M1 ✅ · M2 ✅ (chưa deploy) · M3 🟡 (Music xong, Ambient đang làm) · M4 🟡 phần lớn xong · M5 ⬜ chưa bắt đầu.
+**Tổng quan:** M1 ✅ · M2 ✅ (chưa deploy) · M3 ✅ · M4 🟡 phần lớn xong · M5 ⬜ chưa bắt đầu. **259 test pass, coverage 96% lines, JS 95KB gzip.**
 Cách làm: nền móng do lead dựng, sau đó **5 subagent làm song song** 5 tính năng (mỗi agent chỉ sửa thư mục của mình).
 
 | Milestone | Trạng thái | Ghi chú |
 |---|---|---|
 | M1 Design Ready | ✅ Xong | Design System "FocusSpace Zen Glass" + 10/11 màn trên Stitch, export vào `docs/design/`. M5 Stitch không sinh được → dựng theo D6 |
 | M2 Core Focus | ✅ Code xong · ⬜ Deploy | Pomodoro + Todo xong, CI có sẵn. **Chưa kết nối Vercel** nên chưa có URL Production |
-| M3 Soundscape | 🟡 Đang làm | Music + search API xong. Ambient Mixer đang làm (subagent) |
+| M3 Soundscape | ✅ Xong | Music + search API + Ambient Mixer (8 âm thanh CC0/Public domain) |
 | M4 Feature Complete | 🟡 Phần lớn xong | Background, Customize, Zen, phím tắt, PWA manifest xong. Còn: kiểm tra mobile ngang, rà a11y |
 | M5 MVP Launch | ⬜ Chưa bắt đầu | |
 
@@ -41,8 +41,8 @@ Cách làm: nền móng do lead dựng, sau đó **5 subagent làm song song** 5
 | 3.2 | `api/youtube-search.ts` | ✅ | Test 405/400/500/200/429/502, cache 24h |
 | 3.3 | `parseYoutubeUrl` | ✅ | 47 test case |
 | 3.4–3.5 | Player + MusicPanel | ✅ | 100 test (music + api). 6 stream Lofi Girl đã xác minh cho nhúng |
-| 3.6 | 8 file âm thanh CC0 | 🟡 | Subagent đang tìm trên Wikimedia Commons |
-| 3.7–3.8 | audioEngine + AmbientPanel | 🟡 | Subagent đang làm |
+| 3.6 | 8 file âm thanh CC0 | ✅ | Wikimedia Commons, CC0/Public domain, mono 128kbps ≤ 1MB, loop crossfade. Nguồn trong `public/sounds/CREDITS.md`. **Cần nghe thử bằng tai** |
+| 3.7–3.8 | audioEngine + AmbientPanel | ✅ | 33 test. Web Audio GainNode (chạy được trên iOS), lazy load, preset, mute all |
 | 4.1 | Background | ✅ | 37 test. 8 ảnh Unsplash (HTTP 200), crossfade, Ken Burns, min overlay cho ảnh sáng |
 | 4.2 | Settings | ✅ | `TimerSettings` (Customize → tab Timer), nút Reset all settings |
 | 4.3 | Zen + phím tắt | ✅ | Space/R/M/Z/Esc qua registry `registerShortcut` |
@@ -59,6 +59,7 @@ Cách làm: nền móng do lead dựng, sau đó **5 subagent làm song song** 5
 4. Phím **M** chưa tắt tiếng chuông Pomodoro (chỉ tắt nhạc + âm thanh nền).
 5. Notification trên **Android Chrome** cần service worker → giai đoạn 2.
 6. Chưa test trên thiết bị thật (iOS/Android) và chưa chạy Lighthouse.
+7. Nghe thử 8 loop âm thanh nền (điểm nối vòng lặp mới kiểm tra bằng đo đạc).
 
 ---
 
