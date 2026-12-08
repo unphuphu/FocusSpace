@@ -10,6 +10,58 @@
 
 ---
 
+## 0. Tiến độ hiện tại (cập nhật 2026-12-08)
+
+**Tổng quan:** M1 ✅ · M2 ✅ (chưa deploy) · M3 🟡 (Music xong, Ambient đang làm) · M4 🟡 phần lớn xong · M5 ⬜ chưa bắt đầu.
+Cách làm: nền móng do lead dựng, sau đó **5 subagent làm song song** 5 tính năng (mỗi agent chỉ sửa thư mục của mình).
+
+| Milestone | Trạng thái | Ghi chú |
+|---|---|---|
+| M1 Design Ready | ✅ Xong | Design System "FocusSpace Zen Glass" + 10/11 màn trên Stitch, export vào `docs/design/`. M5 Stitch không sinh được → dựng theo D6 |
+| M2 Core Focus | ✅ Code xong · ⬜ Deploy | Pomodoro + Todo xong, CI có sẵn. **Chưa kết nối Vercel** nên chưa có URL Production |
+| M3 Soundscape | 🟡 Đang làm | Music + search API xong. Ambient Mixer đang làm (subagent) |
+| M4 Feature Complete | 🟡 Phần lớn xong | Background, Customize, Zen, phím tắt, PWA manifest xong. Còn: kiểm tra mobile ngang, rà a11y |
+| M5 MVP Launch | ⬜ Chưa bắt đầu | |
+
+### Chi tiết từng việc
+
+| # | Việc | Trạng thái | Kết quả / ghi chú |
+|---|---|---|---|
+| 1.1 | PRD, TECH_ARCHITECTURE, PLAN | ✅ | `docs/*.md` |
+| 1.2 | Stitch project + Design System | ✅ | project `16526065787639961512`, asset `2996907032820572243` |
+| 1.3–1.5 | 11 màn hình | ✅ 10/11 | D1–D6, M1–M4. M5 dùng D6. D3–D6 có vài mảng "rác" Stitch chèn sau panel (bỏ qua khi code) |
+| 1.6 | Export ảnh + HTML | ✅ | `docs/design/*.jpg|.html` + README |
+| 2.1 | Khởi tạo project | ✅ | Vite 8, React 19, TS 6 (strict), Tailwind 4, Zustand 5, Vitest 5 |
+| 2.2 | CI + Vercel | 🟡 | GitHub Actions xong (`.github/workflows/ci.yml`). **Vercel chưa kết nối** |
+| 2.3 | Token + UI kit | ✅ | Button, IconButton, PillTabs, Slider, Toggle, TextInput, ProgressRing, GlassPanel |
+| 2.4 | UI shell + Sheet | ✅ | Side panel ↔ bottom sheet, vuốt đóng, focus trap, Esc, safe area, `dvh` |
+| 2.5 | Pomodoro | ✅ | 63 test, coverage 98% lines. Timer theo `endAt`, chime Web Audio, Notification, tiêu đề tab |
+| 2.6 | Todo | ✅ | 23 test, coverage 100% lines. Reset 00:00, task lặp lại |
+| 3.1 | YouTube API key | ⬜ | **Cần chủ dự án**: tạo key, thêm `YOUTUBE_API_KEY` vào Vercel |
+| 3.2 | `api/youtube-search.ts` | ✅ | Test 405/400/500/200/429/502, cache 24h |
+| 3.3 | `parseYoutubeUrl` | ✅ | 47 test case |
+| 3.4–3.5 | Player + MusicPanel | ✅ | 100 test (music + api). 6 stream Lofi Girl đã xác minh cho nhúng |
+| 3.6 | 8 file âm thanh CC0 | 🟡 | Subagent đang tìm trên Wikimedia Commons |
+| 3.7–3.8 | audioEngine + AmbientPanel | 🟡 | Subagent đang làm |
+| 4.1 | Background | ✅ | 37 test. 8 ảnh Unsplash (HTTP 200), crossfade, Ken Burns, min overlay cho ảnh sáng |
+| 4.2 | Settings | ✅ | `TimerSettings` (Customize → tab Timer), nút Reset all settings |
+| 4.3 | Zen + phím tắt | ✅ | Space/R/M/Z/Esc qua registry `registerShortcut` |
+| 4.4 | Mobile ngang, tablet | 🟡 | Bố cục dọc đã kiểm tra bằng ảnh chụp. Chưa kiểm tra xoay ngang |
+| 4.5 | PWA | ✅ | Manifest, icon 192/512/maskable, theme-color |
+| 4.6 | Rà soát a11y | 🟡 | Có aria-label, focus ring, reduced-motion. Chưa chạy Lighthouse/axe |
+| 4.7 | So khớp Stitch | 🟡 | Đã chụp desktop 1440×900 + mobile 390×844, sửa độ tương phản nút icon |
+| 5.x | Kiểm thử & phát hành | ⬜ | |
+
+### Việc tồn đọng / cần quyết định
+1. **Vercel**: kết nối repo để có Preview/Production URL (chủ dự án thao tác trên vercel.com).
+2. **YouTube API key**: chưa có → tìm kiếm hiện báo "Search is temporarily unavailable…". Dán link và stream có sẵn vẫn chạy.
+3. **Credit ảnh Unsplash**: mới ghi được tác giả 1/8 ảnh, cần bổ sung trong `src/features/background/scenes.ts`.
+4. Phím **M** chưa tắt tiếng chuông Pomodoro (chỉ tắt nhạc + âm thanh nền).
+5. Notification trên **Android Chrome** cần service worker → giai đoạn 2.
+6. Chưa test trên thiết bị thật (iOS/Android) và chưa chạy Lighthouse.
+
+---
+
 ## 1. Tổng quan lộ trình
 
 ```

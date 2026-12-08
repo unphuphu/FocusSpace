@@ -18,4 +18,4 @@ Pomodoro timer · Lofi music from YouTube · Ambient sound mixer · Relaxing bac
 
 ## Trạng thái
 
-🟡 Planning hoàn tất — đang chuẩn bị giai đoạn Design.
+🟡 Design xong, code đang ở M3–M4. Xem tiến độ chi tiết trong [docs/PLAN.md §0](docs/PLAN.md#0-tiến-độ-hiện-tại-cập-nhật-2026-12-08).
