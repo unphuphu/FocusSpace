@@ -9,5 +9,6 @@
   },
   "enabledPlugins": {
     "agent-skills@addy-agent-skills": true
-  }
+  },
+  "enableAllProjectMcpServers": true
 }
