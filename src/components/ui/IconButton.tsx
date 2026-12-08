@@ -26,7 +26,7 @@ export function IconButton({ label, size = 'sm', active, indicator, className, c
         'hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:scale-100',
         active
           ? 'border-accent/30 bg-accent-soft text-accent shadow-glow-sm'
-          : 'border-border bg-track text-text-muted hover:text-text',
+          : 'glass text-text-muted shadow-none hover:text-text',
         SIZE[size],
         className,
       )}
