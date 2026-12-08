@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>FocusSpace — Today's Tasks</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#3d4a3e",
+            "secondary-container": "#39485a",
+            "surface-container-lowest": "#060e20",
+            "on-primary-fixed-variant": "#005227",
+            "on-background": "#dae2fd",
+            "error": "#ffb4ab",
+            "inverse-on-surface": "#283044",
+            "inverse-surface": "#dae2fd",
+            "surface-container-high": "#222a3d",
+            "inverse-primary": "#006d36",
+            "surface-container-highest": "#2d3449",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-fixed": "#251a00",
+            "on-secondary": "#233143",
+            "tertiary-fixed-dim": "#e4c373",
+            "surface-bright": "#31394d",
+            "surface-tint": "#4ee083",
+            "tertiary-fixed": "#ffdf96",
+            "error-container": "#93000a",
+            "tertiary": "#fffbff",
+            "on-tertiary": "#3e2e00",
+            "secondary": "#b9c8de",
+            "primary-container": "#6bfb9a",
+            "surface-dim": "#0b1326",
+            "on-surface-variant": "#bccabb",
+            "surface-container-low": "#131b2e",
+            "surface-container": "#171f33",
+            "on-primary": "#003919",
+            "secondary-fixed": "#d4e4fa",
+            "on-secondary-fixed": "#0d1c2d",
+            "primary-fixed-dim": "#4ee083",
+            "on-secondary-container": "#a7b6cc",
+            "on-tertiary-container": "#795f1a",
+            "background": "#0b1326",
+            "primary-fixed": "#6efe9c",
+            "outline": "#869486",
+            "on-primary-container": "#007239",
+            "on-error": "#690005",
+            "tertiary-container": "#ffdc8a",
+            "on-tertiary-fixed-variant": "#5a4400",
+            "surface-variant": "#2d3449",
+            "on-primary-fixed": "#00210c",
+            "on-secondary-fixed-variant": "#39485a",
+            "on-surface": "#dae2fd",
+            "primary": "#f7fff4",
+            "surface": "#0b1326",
+            "secondary-fixed-dim": "#b9c8de"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Outfit"
+            ],
+            "display": [
+              "Outfit"
+            ],
+            "body": [
+              "Outfit"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .timer-glow {
+      text-shadow: 0 2px 10px rgba(107, 251, 154, 0.15);
+    }
+    .mint-glow {
+      box-shadow: 0 0 20px rgba(74, 222, 128, 0.3);
+    }
+    .glass-sheet {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container/30 selection:text-primary-container overflow-hidden">
+<!-- Mobile Frame (390x844) -->
+<div class="relative mx-auto w-full max-w-[390px] h-[844px] overflow-hidden bg-surface shadow-2xl flex flex-col">
+<!-- Full-bleed Misty Pine Forest Background -->
+<img alt="" class="absolute inset-0 w-full h-full object-cover scale-105" data-alt="A serene, atmospheric photograph of a dense misty pine forest at dawn, with tall evergreen trees fading into soft rolling fog. The scene is bathed in cool, muted slate and deep teal-blue shadows, creating a calm, nature-inspired dark-mode workspace backdrop with subtle organic depth and tranquil Zen mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCavENDgg0ttvFCtandQU0-WaknaknYBo8GXCM_gft04DXHUkcJldFHTO_T2DrhxlQN_29Ys8IFjduR56KjVyr2a28AxuW0Wd0YGlaIQVFDjqy4on7J4T2-g-ilP8LPXVUek5ruuyHQfT0dd8B2fuUQVTXPv2InEsPD-UmFz_GZViul2UFGr3tdwT1lm10ePZDPnxwRGxxzD8T-wV8HJqAxgoEd1FNJ1c9MVXiu_BVh212vdwmI36Q9KRu9S8ykQX4"/>
+<!-- 25% Black Overlay -->
+<div class="absolute inset-0 bg-black/25 pointer-events-none"></div>
+<!-- Top ~30% Dimmed FocusSpace Header & Timer Ring -->
+<div class="relative z-10 h-[254px] flex flex-col justify-between pb-4">
+<!-- Light Scrim over top area -->
+<div class="absolute inset-0 bg-surface-container-lowest/40 backdrop-blur-[2px] pointer-events-none"></div>
+<!-- TopAppBar (Shared Component) -->
+<header class="relative z-10 flex justify-between items-center w-full px-4 h-14 bg-transparent">
+<span class="text-2xl font-bold tracking-tight text-primary-container font-headline">FocusSpace</span>
+<button aria-label="Settings" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="settings">settings</span>
+</button>
+</header>
+<!-- Smaller, Dimmed Timer Ring -->
+<div class="relative z-10 flex flex-col items-center justify-center my-auto opacity-60 scale-90">
+<div class="relative w-36 h-36 rounded-full flex items-center justify-center">
+<svg class="absolute inset-0 w-full h-full -rotate-90" viewbox="0 0 144 144">
+<circle cx="72" cy="72" fill="none" r="66" stroke="rgba(255,255,255,0.1)" stroke-width="3"></circle>
+<circle cx="72" cy="72" fill="none" r="66" stroke="#6BFB9A" stroke-dasharray="414.69" stroke-dashoffset="108" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<div class="flex flex-col items-center">
+<span class="font-label text-[36px] font-semibold tracking-tight text-primary-container timer-glow leading-none">18:24</span>
+<span class="font-label text-[10px] uppercase tracking-[0.15em] text-on-surface-variant mt-1.5">Focus</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Sheet (~70% height = ~590px) -->
+<section aria-label="Today's Tasks" class="relative z-20 flex-1 glass-sheet rounded-t-[24px] border-t border-white/15 flex flex-col justify-between p-4 pb-[env(safe-area-inset-bottom,20px)]">
+<div class="flex flex-col">
+<!-- Drag Handle Bar -->
+<div class="w-10 h-1 rounded-full bg-white/25 mx-auto mb-3"></div>
+<!-- Sheet Header -->
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-baseline gap-2.5">
+<h1 class="font-headline text-[20px] font-bold text-on-surface tracking-tight">Today</h1>
+<span class="text-sm font-medium text-on-surface-variant">Tue, Dec 8</span>
+</div>
+<button aria-label="Close tasks" class="w-11 h-11 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="close">close</span>
+</button>
+</div>
+<!-- Progress Summary & Bar -->
+<div class="mb-4">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label text-xs text-on-surface-variant tracking-wide" id="progress-label">2 of 5 completed · 40%</span>
+</div>
+<div class="w-full h-1 rounded-full bg-white/10 overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-300" id="progress-bar" style="width: 40%"></div>
+</div>
+</div>
+<!-- Add Task Row -->
+<form class="flex items-center gap-2 mb-4" id="add-task-form">
+<input class="flex-1 h-12 px-3.5 rounded-[10px] bg-white/5 border border-white/10 text-sm font-medium text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary-container/60 focus:ring-0 transition-colors" id="new-task-input" placeholder="Add a task…" type="text"/>
+<button aria-label="Toggle repeat daily" aria-pressed="false" class="w-11 h-11 rounded-[10px] bg-white/10 border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors active:scale-95 shrink-0" id="repeat-toggle-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="repeat">repeat</span>
+</button>
+<button aria-label="Add task" class="w-12 h-12 rounded-full bg-primary-container text-on-primary-fixed flex items-center justify-center mint-glow hover:bg-primary-fixed-dim transition-all active:scale-95 shrink-0" type="submit">
+<span class="material-symbols-outlined text-[24px] font-semibold" data-icon="add">add</span>
+</button>
+</form>
+<!-- 5 Task Rows -->
+<div class="flex flex-col gap-2" id="task-list">
+<!-- Task 1: Done + Repeat -->
+<div class="task-row h-[52px] px-3 rounded-[10px] bg-white/5 border border-white/5 flex items-center gap-3 opacity-50 transition-all">
+<button aria-label="Mark incomplete" class="check-btn w-7 h-7 rounded-full bg-primary-container text-on-primary-fixed flex items-center justify-center shrink-0 active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px] font-bold" data-icon="check">check</span>
+</button>
+<span class="task-title flex-1 text-sm font-medium text-on-surface line-through truncate">Review pull requests</span>
+<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/10 text-on-surface-variant shrink-0" title="Repeats daily">
+<span class="material-symbols-outlined text-[14px]" data-icon="repeat">repeat</span>
+</span>
+</div>
+<!-- Task 2: Done + Repeat -->
+<div class="task-row h-[52px] px-3 rounded-[10px] bg-white/5 border border-white/5 flex items-center gap-3 opacity-50 transition-all">
+<button aria-label="Mark incomplete" class="check-btn w-7 h-7 rounded-full bg-primary-container text-on-primary-fixed flex items-center justify-center shrink-0 active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px] font-bold" data-icon="check">check</span>
+</button>
+<span class="task-title flex-1 text-sm font-medium text-on-surface line-through truncate">Read 30 minutes</span>
+<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/10 text-on-surface-variant shrink-0" title="Repeats daily">
+<span class="material-symbols-outlined text-[14px]" data-icon="repeat">repeat</span>
+</span>
+</div>
+<!-- Task 3: Not Done -->
+<div class="task-row h-[52px] px-3 rounded-[10px] bg-white/5 border border-white/10 flex items-center gap-3 transition-all">
+<button aria-label="Mark complete" class="check-btn w-7 h-7 rounded-full border-2 border-white/25 bg-transparent flex items-center justify-center shrink-0 hover:border-primary-container active:scale-90 transition-all" type="button">
+</button>
+<span class="task-title flex-1 text-sm font-medium text-on-surface truncate">Write API spec for timer</span>
+</div>
+<!-- Task 4: Not Done + Repeat -->
+<div class="task-row h-[52px] px-3 rounded-[10px] bg-white/5 border border-white/10 flex items-center gap-3 transition-all">
+<button aria-label="Mark complete" class="check-btn w-7 h-7 rounded-full border-2 border-white/25 bg-transparent flex items-center justify-center shrink-0 hover:border-primary-container active:scale-90 transition-all" type="button">
+</button>
+<span class="task-title flex-1 text-sm font-medium text-on-surface truncate">Plan tomorrow</span>
+<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/10 text-on-surface-variant shrink-0" title="Repeats daily">
+<span class="material-symbols-outlined text-[14px]" data-icon="repeat">repeat</span>
+</span>
+</div>
+<!-- Task 5: Not Done, Swipe-left state revealing red trash action -->
+<div class="relative h-[52px] rounded-[10px] overflow-hidden">
+<!-- Revealed Red Trash Action -->
+<div class="absolute inset-y-0 right-0 w-16 bg-error-container flex items-center justify-center rounded-r-[10px]">
+<button aria-label="Delete task" class="w-full h-full flex items-center justify-center text-error hover:text-on-error-container active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span>
+</button>
+</div>
+<!-- Swiped Foreground Row -->
+<div class="task-row relative h-[52px] px-3 rounded-[10px] bg-surface-container-high/95 border border-white/10 flex items-center gap-3 -translate-x-14 transition-transform">
+<button aria-label="Mark complete" class="check-btn w-7 h-7 rounded-full border-2 border-white/25 bg-transparent flex items-center justify-center shrink-0 hover:border-primary-container active:scale-90 transition-all" type="button">
+</button>
+<span class="task-title flex-1 text-sm font-medium text-on-surface truncate">Reply to emails</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Note -->
+<p class="text-center text-xs text-on-surface-variant pt-3 pb-1">
+        Resets at midnight · repeating tasks stay
+      </p>
+</section>
+</div>
+<script>
+    const repeatToggleBtn = document.getElementById('repeat-toggle-btn');
+    let repeatNewTask = false;
+
+    repeatToggleBtn.addEventListener('click', () => {
+      repeatNewTask = !repeatNewTask;
+      repeatToggleBtn.setAttribute('aria-pressed', String(repeatNewTask));
+      if (repeatNewTask) {
+        repeatToggleBtn.classList.remove('bg-white/10', 'text-on-surface-variant', 'border-white/10');
+        repeatToggleBtn.classList.add('bg-primary-container/20', 'text-primary-container', 'border-primary-container/40');
+      } else {
+        repeatToggleBtn.classList.add('bg-white/10', 'text-on-surface-variant', 'border-white/10');
+        repeatToggleBtn.classList.remove('bg-primary-container/20', 'text-primary-container', 'border-primary-container/40');
+      }
+    });
+
+    function updateProgress() {
+      const rows = document.querySelectorAll('.task-row');
+      const total = rows.length;
+      const done = Array.from(rows).filter(r => r.classList.contains('opacity-50')).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progress-label').textContent = `${done} of ${total} completed · ${pct}%`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    document.getElementById('task-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('.check-btn');
+      if (!btn) return;
+      const row = btn.closest('.task-row');
+      const title = row.querySelector('.task-title');
+      const isDone = row.classList.contains('opacity-50');
+
+      if (isDone) {
+        row.classList.remove('opacity-50');
+        title.classList.remove('line-through');
+        btn.className = 'check-btn w-7 h-7 rounded-full border-2 border-white/25 bg-transparent flex items-center justify-center shrink-0 hover:border-primary-container active:scale-90 transition-all';
+        btn.innerHTML = '';
+      } else {
+        row.classList.add('opacity-50');
+        title.classList.add('line-through');
+        btn.className = 'check-btn w-7 h-7 rounded-full bg-primary-container text-on-primary-fixed flex items-center justify-center shrink-0 active:scale-90 transition-transform';
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px] font-bold" data-icon="check">check</span>';
+      }
+      updateProgress();
+    });
+  </script>
+</body></html>

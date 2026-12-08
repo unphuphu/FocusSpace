@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FocusSpace — Ambient Mixer</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#0b1326",
+            "on-background": "#dae2fd",
+            "surface-container-highest": "#2d3449",
+            "surface-bright": "#31394d",
+            "on-tertiary-fixed": "#251a00",
+            "on-secondary-fixed": "#0d1c2d",
+            "tertiary": "#fffbff",
+            "on-primary-fixed": "#00210c",
+            "surface-container": "#171f33",
+            "on-error-container": "#ffdad6",
+            "outline-variant": "#3d4a3e",
+            "inverse-primary": "#006d36",
+            "on-secondary": "#233143",
+            "secondary": "#b9c8de",
+            "on-primary-fixed-variant": "#005227",
+            "on-error": "#690005",
+            "tertiary-fixed": "#ffdf96",
+            "surface-variant": "#2d3449",
+            "inverse-surface": "#dae2fd",
+            "surface-container-high": "#222a3d",
+            "surface-tint": "#4ee083",
+            "error": "#ffb4ab",
+            "surface-dim": "#0b1326",
+            "on-secondary-fixed-variant": "#39485a",
+            "surface": "#0b1326",
+            "surface-container-low": "#131b2e",
+            "secondary-fixed-dim": "#b9c8de",
+            "error-container": "#93000a",
+            "on-primary-container": "#007239",
+            "on-tertiary": "#3e2e00",
+            "primary-container": "#6bfb9a",
+            "on-primary": "#003919",
+            "on-surface-variant": "#bccabb",
+            "on-tertiary-fixed-variant": "#5a4400",
+            "on-secondary-container": "#a7b6cc",
+            "primary-fixed": "#6efe9c",
+            "tertiary-container": "#ffdc8a",
+            "on-surface": "#dae2fd",
+            "inverse-on-surface": "#283044",
+            "primary-fixed-dim": "#4ee083",
+            "outline": "#869486",
+            "on-tertiary-container": "#795f1a",
+            "secondary-fixed": "#d4e4fa",
+            "secondary-container": "#39485a",
+            "surface-container-lowest": "#060e20",
+            "primary": "#f7fff4",
+            "tertiary-fixed-dim": "#e4c373"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Outfit"
+            ],
+            "display": [
+              "Outfit"
+            ],
+            "body": [
+              "Outfit"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .timer-glow {
+      text-shadow: 0 2px 10px rgba(107, 251, 154, 0.15);
+    }
+    .mint-glow {
+      box-shadow: 0 0 20px rgba(74, 222, 128, 0.3);
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    }
+    /* Custom thin scrollbar for sound list */
+    .zen-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .zen-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .zen-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary-container/30 selection:text-primary-container overflow-hidden h-screen w-screen relative">
+<!-- Full-bleed misty pine forest background -->
+<div class="fixed inset-0 bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-1000" data-alt="A serene, atmospheric photograph of a misty pine forest at dawn, with tall dark evergreen trees emerging through soft layers of low-lying fog. Deep slate-blue and muted emerald shadows create a calm, contemplative mood. Soft diffused morning light filters through the canopy, matching a dark zen glassmorphism workspace aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDqQQi9PgnK6gpB7aXGLCRk6JbDkHEcLWNkTfBeDcjsZzH24WxdC7umtzJiN1I5FAA3uqbJdFGa3Sdb-Nvt5CSUsJzmYQyf2XBOsJ9k1H2GbR5eW6K56XFPuLgNQtKijz3iJAnbzeiONQSQjanwhcPaq7D5RSX5g49zQCFHZE2u_1jFdL2tagbGr3eY-hPgJe1TW9kk24vs_J2V27rSclAhhdXjadq7SekFkDx_u_mXIxSwvgoZhXrJOd95RGx-aoY')"></div>
+<!-- 25% dark overlay -->
+<div class="fixed inset-0 bg-black/25 pointer-events-none"></div>
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 z-40 bg-transparent dark:bg-transparent flex justify-between items-center w-full px-6 py-4">
+<a class="font-headline text-2xl font-bold tracking-tight text-primary-container dark:text-primary-container select-none" href="#">
+      FocusSpace
+    </a>
+<div class="flex items-center gap-3">
+<button aria-label="Meditation" class="w-11 h-11 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/30 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">self_improvement</span>
+</button>
+<button aria-label="Settings" class="w-11 h-11 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/30 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Workspace Layout -->
+<main class="relative z-10 h-full w-full flex items-center justify-center md:pr-[424px] px-6 transition-all duration-300">
+<!-- Center-Left Hero Timer -->
+<section class="flex flex-col items-center justify-center gap-8 max-w-md w-full">
+<!-- Segmented Mode Tabs -->
+<div aria-label="Timer modes" class="glass-panel rounded-full p-1.5 flex items-center gap-1" role="tablist">
+<button aria-selected="true" class="mode-tab px-5 py-2 rounded-full text-sm font-medium bg-primary-container/20 text-primary-container transition-all duration-200" data-label="SESSION #1 · FOCUS" data-minutes="25" role="tab" type="button">
+          Focus
+        </button>
+<button aria-selected="false" class="mode-tab px-5 py-2 rounded-full text-sm font-medium text-on-surface-variant hover:text-on-surface transition-all duration-200" data-label="SESSION #1 · SHORT BREAK" data-minutes="5" role="tab" type="button">
+          Short Break
+        </button>
+<button aria-selected="false" class="mode-tab px-5 py-2 rounded-full text-sm font-medium text-on-surface-variant hover:text-on-surface transition-all duration-200" data-label="SESSION #1 · LONG BREAK" data-minutes="15" role="tab" type="button">
+          Long Break
+        </button>
+</div>
+<!-- Circular Timer Ring -->
+<div class="relative w-72 h-72 md:w-80 md:h-80 flex items-center justify-center">
+<svg aria-hidden="true" class="w-full h-full -rotate-90" viewbox="0 0 320 320">
+<!-- Track -->
+<circle cx="160" cy="160" fill="none" r="146" stroke="rgba(255, 255, 255, 0.1)" stroke-width="4"></circle>
+<!-- Progress Ring -->
+<circle class="transition-all duration-500" cx="160" cy="160" fill="none" id="timer-ring" r="146" stroke="#6bfb9a" stroke-dasharray="917.35" stroke-dashoffset="0" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<div class="font-label text-[56px] md:text-[80px] font-semibold leading-none tracking-tight text-primary-container timer-glow" id="timer-display">
+            25:00
+          </div>
+<div class="font-label text-xs tracking-[0.15em] text-on-surface-variant mt-3" id="session-label">
+            SESSION #1 · FOCUS
+          </div>
+</div>
+</div>
+<!-- Primary Start Pill Button -->
+<button class="px-10 py-3.5 rounded-full bg-primary-container text-on-primary-fixed font-bold text-base tracking-wide mint-glow hover:bg-primary-fixed-dim active:scale-95 transition-all duration-200" id="start-btn" type="button">
+        Start
+      </button>
+</section>
+</main>
+<!-- Right Floating Glass Side Panel (400px wide) -->
+<aside aria-label="Ambient Sounds" class="fixed top-20 right-6 bottom-6 w-[400px] max-w-[calc(100vw-3rem)] z-30 glass-panel rounded-[20px] flex flex-col overflow-hidden" id="ambient-panel">
+<!-- Panel Header -->
+<div class="flex items-center justify-between px-6 pt-6 pb-4 shrink-0">
+<h2 class="font-headline text-2xl font-bold text-on-surface">Ambient Sounds</h2>
+<button aria-label="Close Ambient Sounds" class="w-10 h-10 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-white/15 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto zen-scroll px-6 pb-6 space-y-6">
+<!-- Master Volume Row -->
+<div class="flex items-center justify-between gap-3 py-1">
+<span class="text-sm font-medium text-on-surface shrink-0">Master volume</span>
+<div class="flex items-center gap-2.5 flex-1 max-w-[160px]">
+<div class="relative flex-1 h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" id="master-fill" style="width: 80%;"></div>
+<input aria-label="Master volume" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" id="master-slider" max="100" min="0" type="range" value="80"/>
+</div>
+<span class="font-label text-xs text-on-surface-variant w-8 text-right" id="master-value">80%</span>
+</div>
+<button aria-checked="false" aria-label="Mute all" class="w-10 h-6 rounded-full bg-white/10 p-0.5 transition-colors duration-200 flex items-center shrink-0" id="mute-all-toggle" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-surface-variant transition-transform duration-200"></span>
+</button>
+</div>
+<!-- PRESETS -->
+<div class="space-y-3">
+<div class="font-label text-xs uppercase tracking-[0.15em] text-on-surface-variant">PRESETS</div>
+<div class="flex items-center gap-2">
+<button class="preset-chip px-3.5 py-2 rounded-full text-xs font-medium bg-primary-container/20 text-primary-container border border-primary-container/20 transition-all duration-200" type="button">
+            Rainy Café
+          </button>
+<button class="preset-chip px-3.5 py-2 rounded-full text-xs font-medium bg-white/5 text-on-surface-variant border border-white/10 hover:text-on-surface hover:bg-white/10 transition-all duration-200" type="button">
+            Forest Camp
+          </button>
+<button class="preset-chip px-3.5 py-2 rounded-full text-xs font-medium bg-white/5 text-on-surface-variant border border-white/10 hover:text-on-surface hover:bg-white/10 transition-all duration-200" type="button">
+            Ocean Night
+          </button>
+</div>
+</div>
+<!-- SOUNDS -->
+<div class="space-y-2.5">
+<div class="font-label text-xs uppercase tracking-[0.15em] text-on-surface-variant">SOUNDS</div>
+<div class="space-y-2" id="sound-list">
+<!-- 1. Rain (ON, 70%) -->
+<div class="sound-row flex items-center gap-3 p-2.5 rounded-[10px] bg-primary-container/10 transition-all duration-200" data-active="true">
+<div class="w-10 h-10 rounded-full bg-primary-container/15 flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined text-[20px]">rainy</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-sm font-medium text-on-surface truncate">Rain</span>
+<span class="sound-pct font-label text-xs text-primary-container">70%</span>
+</div>
+<div class="relative h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="sound-fill h-full bg-primary-container rounded-full" style="width: 70%;"></div>
+<input aria-label="Rain volume" class="sound-slider absolute inset-0 w-full h-full opacity-0 cursor-pointer" max="100" min="0" type="range" value="70"/>
+</div>
+</div>
+<button aria-checked="true" aria-label="Toggle Rain" class="sound-toggle w-10 h-6 rounded-full bg-primary-container p-0.5 transition-colors duration-200 flex items-center justify-end shrink-0" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary-fixed transition-transform duration-200"></span>
+</button>
+</div>
+<!-- 2. Thunder (ON, 25%) -->
+<div class="sound-row flex items-center gap-3 p-2.5 rounded-[10px] bg-primary-container/10 transition-all duration-200" data-active="true">
+<div class="w-10 h-10 rounded-full bg-primary-container/15 flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined text-[20px]">thunderstorm</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-sm font-medium text-on-surface truncate">Thunder</span>
+<span class="sound-pct font-label text-xs text-primary-container">25%</span>
+</div>
+<div class="relative h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="sound-fill h-full bg-primary-container rounded-full" style="width: 25%;"></div>
+<input aria-label="Thunder volume" class="sound-slider absolute inset-0 w-full h-full opacity-0 cursor-pointer" max="100" min="0" type="range" value="25"/>
+</div>
+</div>
+<button aria-checked="true" aria-label="Toggle Thunder" class="sound-toggle w-10 h-6 rounded-full bg-primary-container p-0.5 transition-colors duration-200 flex items-center justify-end shrink-0" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary-fixed transition-transform duration-200"></span>
+</button>
+</div>
+<!-- 3. Wind (OFF) -->
+<div class="sound-row flex items-center gap-3 p-2.5 rounded-[10px] bg-white/5 opacity-60 transition-all duration-200" data-active="false">
+<div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[20px]">air</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-sm font-medium text-on-surface truncate">Wind</span>
+<span class="sound-pct font-label text-xs text-on-surface-variant">50%</span>
+</div>
+<div class="relative h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="sound-fill h-full bg-white/25 rounded-full" style="width: 50%;"></div>
+<input aria-label="Wind volume" class="sound-slider absolute inset-0 w-full h-full opacity-0 cursor-not-allowed" disabled="" max="100" min="0" type="range" value="50"/>
+</div>
+</div>
+<button aria-checked="false" aria-label="Toggle Wind" class="sound-toggle w-10 h-6 rounded-full bg-white/10 p-0.5 transition-colors duration-200 flex items-center justify-start shrink-0" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-surface-variant transition-transform duration-200"></span>
+</button>
+</div>
+<!-- 4. Forest & Birds (OFF) -->
+<div class="sound-row flex items-center gap-3 p-2.5 rounded-[10px] bg-white/5 opacity-60 transition-all duration-200" data-active="false">
+<div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[20px]">forest</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-sm font-medium text-on-surface truncate">Forest &amp; Birds</span>
+<span class="sound-pct font-label text-xs text-on-surface-variant">60%</span>
+</div>
+<div class="relative h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="sound-fill h-full bg-white/25 rounded-full" style="width: 60%;"></div>
+<input aria-label="Forest &amp; Birds volume" class="sound-slider absolute inset-0 w-full h-full opacity-0 cursor-not-allowed" disabled="" max="100" min="0" type="range" value="60"/>
+</div>
+</div>
+<button aria-checked="false" aria-label="Toggle Forest &amp; Birds" class="sound-toggle w-10 h-6 rounded-full bg-white/10 p-0.5 transition-colors duration-200 flex items-center justify-start shrink-0" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-surface-variant transition-transform duration-200"></span>
+</button>
+</div>
+<!-- 5. Campfire (OFF) -->
+<div class="sound-row flex items-center gap-3 p-2.5 rounded-[10px] bg-white/5 opacity-60 transition-all duration-200" data-active="false">
+<div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[20px]">local_fire_department</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-sm font-medium text-on-surface truncate">Campfire</span>
+<span class="sound-pct font-label text-xs text-on-surface-variant">40%</span>
+</div>
+<div class="relative h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="sound-fill h-full bg-white/25 rounded-full" style="width: 40%;"></div>
+<input aria-label="Campfire volume" class="sound-slider absolute inset-0 w-full h-full opacity-0 cursor-not-allowed" disabled="" max="100" min="0" type="range" value="40"/>
+</div>
+</div>
+<button aria-checked="false" aria-label="Toggle Campfire" class="sound-toggle w-10 h-6 rounded-full bg-white/10 p-0.5 transition-colors duration-200 flex items-center justify-start shrink-0" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-surface-variant transition-transform duration-200"></span>
+</button>
+</div>
+<!-- 6. Ocean Waves (OFF) -->
+<div class="sound-row flex items-center gap-3 p-2.5 rounded-[10px] bg-white/5 opacity-60 transition-all duration-200" data-active="false">
+<div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[20px]">waves</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-sm font-medium text-on-surface truncate">Ocean Waves</span>
+<span class="sound-pct font-label text-xs text-on-surface-variant">55%</span>
+</div>
+<div class="relative h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="sound-fill h-full bg-white/25 rounded-full" style="width: 55%;"></div>
+<input aria-label="Ocean Waves volume" class="sound-slider absolute inset-0 w-full h-full opacity-0 cursor-not-allowed" disabled="" max="100" min="0" type="range" value="55"/>
+</div>
+</div>
+<button aria-checked="false" aria-label="Toggle Ocean Waves" class="sound-toggle w-10 h-6 rounded-full bg-white/10 p-0.5 transition-colors duration-200 flex items-center justify-start shrink-0" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-surface-variant transition-transform duration-200"></span>
+</button>
+</div>
+<!-- 7. Café (ON, 45%) -->
+<div class="sound-row flex items-center gap-3 p-2.5 rounded-[10px] bg-primary-container/10 transition-all duration-200" data-active="true">
+<div class="w-10 h-10 rounded-full bg-primary-container/15 flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined text-[20px]">coffee</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-sm font-medium text-on-surface truncate">Café</span>
+<span class="sound-pct font-label text-xs text-primary-container">45%</span>
+</div>
+<div class="relative h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="sound-fill h-full bg-primary-container rounded-full" style="width: 45%;"></div>
+<input aria-label="Café volume" class="sound-slider absolute inset-0 w-full h-full opacity-0 cursor-pointer" max="100" min="0" type="range" value="45"/>
+</div>
+</div>
+<button aria-checked="true" aria-label="Toggle Café" class="sound-toggle w-10 h-6 rounded-full bg-primary-container p-0.5 transition-colors duration-200 flex items-center justify-end shrink-0" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary-fixed transition-transform duration-200"></span>
+</button>
+</div>
+<!-- 8. Keyboard (OFF) -->
+<div class="sound-row flex items-center gap-3 p-2.5 rounded-[10px] bg-white/5 opacity-60 transition-all duration-200" data-active="false">
+<div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[20px]">keyboard</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-sm font-medium text-on-surface truncate">Keyboard</span>
+<span class="sound-pct font-label text-xs text-on-surface-variant">35%</span>
+</div>
+<div class="relative h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="sound-fill h-full bg-white/25 rounded-full" style="width: 35%;"></div>
+<input aria-label="Keyboard volume" class="sound-slider absolute inset-0 w-full h-full opacity-0 cursor-not-allowed" disabled="" max="100" min="0" type="range" value="35"/>
+</div>
+</div>
+<button aria-checked="false" aria-label="Toggle Keyboard" class="sound-toggle w-10 h-6 rounded-full bg-white/10 p-0.5 transition-colors duration-200 flex items-center justify-start shrink-0" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-surface-variant transition-transform duration-200"></span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- BottomNavBar (Floating Dock) -->
+<nav aria-label="Workspace Dock" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-3 py-2 bg-surface-container/45 dark:bg-surface-container/45 backdrop-blur-xl rounded-full border border-outline-variant/20 dark:border-outline-variant/20 shadow-2xl">
+<button aria-label="Music" class="flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant rounded-full p-3 hover:bg-surface-variant/30 dark:hover:bg-surface-variant/30 hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" title="Music" type="button">
+<span class="material-symbols-outlined text-[22px]">music_note</span>
+</button>
+<button aria-current="page" aria-label="Ambient" class="flex items-center justify-center bg-primary-container/20 dark:bg-primary-container/20 text-primary-container dark:text-primary-container rounded-full p-3 mint-glow active:scale-95 transition-all duration-200" title="Ambient" type="button">
+<span class="material-symbols-outlined text-[22px]">forest</span>
+</button>
+<button aria-label="Tasks" class="flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant rounded-full p-3 hover:bg-surface-variant/30 dark:hover:bg-surface-variant/30 hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" title="Tasks" type="button">
+<span class="material-symbols-outlined text-[22px]">check_circle</span>
+</button>
+<button aria-label="Background" class="flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant rounded-full p-3 hover:bg-surface-variant/30 dark:hover:bg-surface-variant/30 hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" title="Background" type="button">
+<span class="material-symbols-outlined text-[22px]">wallpaper</span>
+</button>
+</nav>
+<script>
+    // Master volume slider
+    const masterSlider = document.getElementById('master-slider');
+    const masterFill = document.getElementById('master-fill');
+    const masterValue = document.getElementById('master-value');
+    const muteToggle = document.getElementById('mute-all-toggle');
+
+    masterSlider.addEventListener('input', (e) => {
+      const val = e.target.value;
+      masterFill.style.width = `${val}%`;
+      masterValue.textContent = `${val}%`;
+    });
+
+    muteToggle.addEventListener('click', () => {
+      const isMuted = muteToggle.getAttribute('aria-checked') === 'true';
+      const next = !isMuted;
+      muteToggle.setAttribute('aria-checked', String(next));
+      const knob = muteToggle.querySelector('span');
+      if (next) {
+        muteToggle.classList.remove('bg-white/10');
+        muteToggle.classList.add('bg-primary-container', 'justify-end');
+        knob.classList.remove('bg-on-surface-variant');
+        knob.classList.add('bg-on-primary-fixed');
+      } else {
+        muteToggle.classList.add('bg-white/10');
+        muteToggle.classList.remove('bg-primary-container', 'justify-end');
+        knob.classList.add('bg-on-surface-variant');
+        knob.classList.remove('bg-on-primary-fixed');
+      }
+    });
+
+    // Sound row toggles & sliders
+    document.querySelectorAll('.sound-row').forEach((row) => {
+      const toggle = row.querySelector('.sound-toggle');
+      const slider = row.querySelector('.sound-slider');
+      const fill = row.querySelector('.sound-fill');
+      const pct = row.querySelector('.sound-pct');
+      const iconBox = row.querySelector('div:first-child');
+
+      slider.addEventListener('input', (e) => {
+        const val = e.target.value;
+        fill.style.width = `${val}%`;
+        pct.textContent = `${val}%`;
+      });
+
+      toggle.addEventListener('click', () => {
+        const isActive = row.dataset.active === 'true';
+        const next = !isActive;
+        row.dataset.active = String(next);
+        toggle.setAttribute('aria-checked', String(next));
+        slider.disabled = !next;
+        const knob = toggle.querySelector('span');
+
+        if (next) {
+          row.classList.remove('bg-white/5', 'opacity-60');
+          row.classList.add('bg-primary-container/10');
+          iconBox.classList.remove('bg-white/10', 'text-on-surface-variant');
+          iconBox.classList.add('bg-primary-container/15', 'text-primary-container');
+          pct.classList.remove('text-on-surface-variant');
+          pct.classList.add('text-primary-container');
+          fill.classList.remove('bg-white/25');
+          fill.classList.add('bg-primary-container');
+          slider.classList.remove('cursor-not-allowed');
+          slider.classList.add('cursor-pointer');
+          toggle.classList.remove('bg-white/10', 'justify-start');
+          toggle.classList.add('bg-primary-container', 'justify-end');
+          knob.classList.remove('bg-on-surface-variant');
+          knob.classList.add('bg-on-primary-fixed');
+        } else {
+          row.classList.add('bg-white/5', 'opacity-60');
+          row.classList.remove('bg-primary-container/10');
+          iconBox.classList.add('bg-white/10', 'text-on-surface-variant');
+          iconBox.classList.remove('bg-primary-container/15', 'text-primary-container');
+          pct.classList.add('text-on-surface-variant');
+          pct.classList.remove('text-primary-container');
+          fill.classList.add('bg-white/25');
+          fill.classList.remove('bg-primary-container');
+          slider.classList.add('cursor-not-allowed');
+          slider.classList.remove('cursor-pointer');
+          toggle.classList.add('bg-white/10', 'justify-start');
+          toggle.classList.remove('bg-primary-container', 'justify-end');
+          knob.classList.add('bg-on-surface-variant');
+          knob.classList.remove('bg-on-primary-fixed');
+        }
+      });
+    });
+
+    // Preset chips
+    document.querySelectorAll('.preset-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.preset-chip').forEach((c) => {
+          c.classList.remove('bg-primary-container/20', 'text-primary-container', 'border-primary-container/20');
+          c.classList.add('bg-white/5', 'text-on-surface-variant', 'border-white/10');
+        });
+        chip.classList.remove('bg-white/5', 'text-on-surface-variant', 'border-white/10');
+        chip.classList.add('bg-primary-container/20', 'text-primary-container', 'border-primary-container/20');
+      });
+    });
+
+    // Mode tabs
+    const timerDisplay = document.getElementById('timer-display');
+    const sessionLabel = document.getElementById('session-label');
+    document.querySelectorAll('.mode-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.mode-tab').forEach((t) => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('bg-primary-container/20', 'text-primary-container');
+          t.classList.add('text-on-surface-variant');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.classList.add('bg-primary-container/20', 'text-primary-container');
+        tab.classList.remove('text-on-surface-variant');
+        const mins = tab.dataset.minutes.padStart(2, '0');
+        timerDisplay.textContent = `${mins}:00`;
+        sessionLabel.textContent = tab.dataset.label;
+      });
+    });
+  </script>
+</body></html>

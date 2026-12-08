@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>FocusSpace — Zen Glass</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed": "#00210c",
+            "surface-variant": "#2d3449",
+            "primary": "#f7fff4",
+            "on-surface": "#dae2fd",
+            "surface": "#0b1326",
+            "on-primary": "#003919",
+            "on-tertiary-fixed": "#251a00",
+            "secondary-fixed": "#d4e4fa",
+            "outline": "#869486",
+            "inverse-surface": "#dae2fd",
+            "background": "#0b1326",
+            "secondary": "#b9c8de",
+            "inverse-on-surface": "#283044",
+            "on-error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#005227",
+            "tertiary-fixed-dim": "#e4c373",
+            "tertiary-container": "#ffdc8a",
+            "surface-container-lowest": "#060e20",
+            "surface-container-high": "#222a3d",
+            "on-secondary-fixed": "#0d1c2d",
+            "surface-container-highest": "#2d3449",
+            "tertiary": "#fffbff",
+            "primary-fixed-dim": "#4ee083",
+            "on-secondary-container": "#a7b6cc",
+            "on-background": "#dae2fd",
+            "surface-dim": "#0b1326",
+            "error-container": "#93000a",
+            "on-tertiary": "#3e2e00",
+            "surface-container-low": "#131b2e",
+            "on-tertiary-container": "#795f1a",
+            "inverse-primary": "#006d36",
+            "primary-container": "#6bfb9a",
+            "on-secondary-fixed-variant": "#39485a",
+            "on-tertiary-fixed-variant": "#5a4400",
+            "outline-variant": "#3d4a3e",
+            "surface-bright": "#31394d",
+            "surface-container": "#171f33",
+            "on-primary-container": "#007239",
+            "secondary-fixed-dim": "#b9c8de",
+            "secondary-container": "#39485a",
+            "on-error": "#690005",
+            "on-surface-variant": "#bccabb",
+            "primary-fixed": "#6efe9c",
+            "tertiary-fixed": "#ffdf96",
+            "surface-tint": "#4ee083",
+            "error": "#ffb4ab",
+            "on-secondary": "#233143"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Outfit"
+            ],
+            "display": [
+              "Outfit"
+            ],
+            "body": [
+              "Outfit"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-surface {
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    }
+    .ghost-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .timer-glow {
+      text-shadow: 0 2px 10px rgba(107, 251, 154, 0.15);
+    }
+    .safe-top {
+      padding-top: max(env(safe-area-inset-top), 44px);
+    }
+    .safe-bottom {
+      padding-bottom: max(env(safe-area-inset-bottom), 28px);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container/30 selection:text-primary-container overflow-hidden">
+<div class="relative w-full h-[884px] max-w-[390px] mx-auto flex flex-col justify-between overflow-hidden safe-top safe-bottom">
+<!-- Full-bleed misty pine forest background with 25% black overlay -->
+<div class="fixed inset-0 z-0 pointer-events-none">
+<img class="w-full h-full object-cover object-center" data-alt="A serene, atmospheric photograph of a dense misty pine forest at dawn, with tall dark evergreen silhouettes emerging through soft layers of cool morning fog. Deep slate-blue and charcoal shadows blend with muted forest greens, creating a tranquil, Zen-inspired natural backdrop. Soft diffused light filters through the canopy, evoking calm focus and quiet solitude." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdLlUZvOP7rO5JuEbVmFGHNVmAy5FpXQzil9SYpGFMdUKfWrPYR50f3FxpmL7p4om7EJhlhwHO51oTxW21whjKWlX3muRhkJQGxJRjKV0JonhgG-ujqeXbl1-BTOUd0ERgbtBfvUjBRH7iXHGcyGoEW2_3jhmswtYh0FNS-iU7cQhvvvVDW0COBsHBFHFlznKlHOKB9mNpx8mevSQMO5OGjy-vhGVuE0m73RiE713DsvR0UDk9_TO0J0mMWOAmz1U"/>
+<div class="absolute inset-0 bg-black/25"></div>
+</div>
+<!-- TopAppBar -->
+<header class="relative z-10 flex justify-between items-center w-full px-4 h-14 shrink-0">
+<h1 class="text-[22px] font-bold tracking-tight text-primary-container font-headline">
+        FocusSpace
+      </h1>
+<div class="flex items-center gap-2">
+<button aria-label="Zen mode" class="w-11 h-11 rounded-full ghost-btn flex items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">open_in_full</span>
+</button>
+<button aria-label="Settings" class="w-11 h-11 rounded-full ghost-btn flex items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Hero Canvas -->
+<main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 gap-5">
+<!-- Glass Pill Tabs -->
+<div aria-label="Timer mode" class="glass-surface rounded-full p-1 flex items-center gap-1" role="tablist">
+<button aria-selected="true" class="mode-tab px-4 py-1.5 rounded-full text-sm font-medium bg-primary-container/20 text-primary-container transition-all duration-200 min-h-[36px]" data-mode="focus" role="tab" type="button">
+          Focus
+        </button>
+<button aria-selected="false" class="mode-tab px-4 py-1.5 rounded-full text-sm font-medium text-on-surface-variant hover:text-on-surface transition-all duration-200 min-h-[36px]" data-mode="short" role="tab" type="button">
+          Short
+        </button>
+<button aria-selected="false" class="mode-tab px-4 py-1.5 rounded-full text-sm font-medium text-on-surface-variant hover:text-on-surface transition-all duration-200 min-h-[36px]" data-mode="long" role="tab" type="button">
+          Long
+        </button>
+</div>
+<!-- 240px Circular Glass Timer Ring -->
+<div class="relative w-[240px] h-[240px] rounded-full glass-surface flex items-center justify-center">
+<svg aria-hidden="true" class="w-full h-full -rotate-90" viewbox="0 0 240 240">
+<circle cx="120" cy="120" fill="none" r="108" stroke="rgba(255,255,255,0.1)" stroke-width="6"></circle>
+<circle class="transition-all duration-500 ease-out" cx="120" cy="120" fill="none" id="timer-progress" r="108" stroke="#6BFB9A" stroke-dasharray="678.58" stroke-dashoffset="176.43" stroke-linecap="round" stroke-width="6"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-label text-[56px] leading-none font-medium text-primary-container timer-glow tracking-tight" id="timer-display">
+            18:24
+          </span>
+<span class="mt-2 font-label text-[11px] uppercase tracking-[0.15em] text-secondary" id="session-label">
+            SESSION #3 · FOCUS
+          </span>
+</div>
+</div>
+<!-- Controls Row -->
+<div class="flex items-center justify-center gap-4">
+<button aria-label="Reset timer" class="w-12 h-12 rounded-full ghost-btn flex items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-all duration-200" id="reset-btn" type="button">
+<span class="material-symbols-outlined text-[22px]">refresh</span>
+</button>
+<button class="h-12 px-7 rounded-full bg-primary-container text-on-primary-fixed font-bold text-sm flex items-center gap-2 shadow-[0_0_20px_rgba(74,222,128,0.3)] hover:bg-primary-fixed-dim active:scale-95 transition-all duration-200" id="play-pause-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" id="play-pause-icon" style="font-variation-settings: 'FILL' 1;">pause</span>
+<span id="play-pause-text">Pause</span>
+</button>
+<button aria-label="Skip session" class="w-12 h-12 rounded-full ghost-btn flex items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-all duration-200" id="skip-btn" type="button">
+<span class="material-symbols-outlined text-[22px]">skip_next</span>
+</button>
+</div>
+<!-- 4 Session Dots -->
+<div aria-label="Session progress: 3 of 4" class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse shadow-[0_0_8px_rgba(107,251,154,0.6)]"></span>
+<span class="w-2 h-2 rounded-full bg-white/15"></span>
+</div>
+</main>
+<!-- Bottom Stack: Mini Music Chip + Floating Glass Pill Dock -->
+<div class="relative z-10 w-full flex flex-col items-center gap-3 px-4 pb-2 shrink-0">
+<!-- Small Glass Chip Above Dock -->
+<div class="glass-surface rounded-full px-3.5 py-2 flex items-center gap-2.5 max-w-[280px] w-auto">
+<span class="material-symbols-outlined text-[18px] text-primary-container shrink-0">graphic_eq</span>
+<span class="text-xs font-medium text-on-surface truncate">
+          Lofi Girl – beats to relax…
+        </span>
+<button aria-label="Toggle music playback" class="w-7 h-7 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-colors shrink-0" id="mini-play-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" id="mini-play-icon">pause</span>
+</button>
+</div>
+<!-- BottomNavBar -->
+<nav aria-label="Workspace tools" class="w-full bg-surface-container/45 dark:bg-surface-container/45 backdrop-blur-xl rounded-full border border-outline-variant/30 dark:border-outline-variant/30 shadow-lg dark:shadow-lg flex justify-around items-center px-3 py-2">
+<button class="relative flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200 rounded-full w-12 h-12" type="button">
+<span class="material-symbols-outlined text-[20px]">music_note</span>
+<span class="text-[10px] font-medium leading-none mt-0.5">Music</span>
+<span class="absolute top-1.5 right-2.5 w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+</button>
+<button class="relative flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200 rounded-full w-12 h-12" type="button">
+<span class="material-symbols-outlined text-[20px]">graphic_eq</span>
+<span class="text-[10px] font-medium leading-none mt-0.5">Ambient</span>
+<span class="absolute top-1.5 right-2.5 w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+</button>
+<button class="relative flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200 rounded-full w-12 h-12" type="button">
+<span class="material-symbols-outlined text-[20px]">checklist</span>
+<span class="text-[10px] font-medium leading-none mt-0.5">Tasks</span>
+</button>
+<button class="relative flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200 rounded-full w-12 h-12" type="button">
+<span class="material-symbols-outlined text-[20px]">landscape</span>
+<span class="text-[10px] font-medium leading-none mt-0.5">Scene</span>
+</button>
+</nav>
+</div>
+</div>
+<script>
+    (function () {
+      const modeTabs = document.querySelectorAll('.mode-tab');
+      const timerDisplay = document.getElementById('timer-display');
+      const sessionLabel = document.getElementById('session-label');
+      const timerProgress = document.getElementById('timer-progress');
+      const playPauseBtn = document.getElementById('play-pause-btn');
+      const playPauseIcon = document.getElementById('play-pause-icon');
+      const playPauseText = document.getElementById('play-pause-text');
+      const miniPlayBtn = document.getElementById('mini-play-btn');
+      const miniPlayIcon = document.getElementById('mini-play-icon');
+
+      const modes = {
+        focus: { time: '18:24', label: 'SESSION #3 · FOCUS', offset: '176.43' },
+        short: { time: '05:00', label: 'BREAK · SHORT', offset: '0' },
+        long: { time: '15:00', label: 'BREAK · LONG', offset: '0' }
+      };
+
+      modeTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          modeTabs.forEach((t) => {
+            t.classList.remove('bg-primary-container/20', 'text-primary-container');
+            t.classList.add('text-on-surface-variant');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('bg-primary-container/20', 'text-primary-container');
+          tab.classList.remove('text-on-surface-variant');
+          tab.setAttribute('aria-selected', 'true');
+
+          const m = modes[tab.dataset.mode];
+          if (m) {
+            timerDisplay.textContent = m.time;
+            sessionLabel.textContent = m.label;
+            timerProgress.setAttribute('stroke-dashoffset', m.offset);
+          }
+        });
+      });
+
+      let isPaused = false;
+      playPauseBtn.addEventListener('click', () => {
+        isPaused = !isPaused;
+        playPauseIcon.textContent = isPaused ? 'play_arrow' : 'pause';
+        playPauseText.textContent = isPaused ? 'Resume' : 'Pause';
+      });
+
+      let isMusicPaused = false;
+      miniPlayBtn.addEventListener('click', () => {
+        isMusicPaused = !isMusicPaused;
+        miniPlayIcon.textContent = isMusicPaused ? 'play_arrow' : 'pause';
+      });
+    })();
+  </script>
+</body></html>

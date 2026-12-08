@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FocusSpace — Zen Glass</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#ffdc8a",
+            "inverse-on-surface": "#283044",
+            "tertiary": "#fffbff",
+            "surface-bright": "#31394d",
+            "primary-fixed": "#6efe9c",
+            "outline": "#869486",
+            "surface-tint": "#4ee083",
+            "surface": "#0b1326",
+            "on-tertiary-container": "#795f1a",
+            "secondary": "#b9c8de",
+            "on-tertiary-fixed": "#251a00",
+            "primary": "#f7fff4",
+            "secondary-fixed-dim": "#b9c8de",
+            "surface-variant": "#2d3449",
+            "on-surface-variant": "#bccabb",
+            "surface-container-highest": "#2d3449",
+            "on-tertiary": "#3e2e00",
+            "on-secondary": "#233143",
+            "on-background": "#dae2fd",
+            "on-primary-fixed": "#00210c",
+            "on-secondary-fixed": "#0d1c2d",
+            "primary-container": "#6bfb9a",
+            "error": "#ffb4ab",
+            "surface-container-low": "#131b2e",
+            "on-secondary-container": "#a7b6cc",
+            "surface-container-high": "#222a3d",
+            "on-primary": "#003919",
+            "on-primary-fixed-variant": "#005227",
+            "on-secondary-fixed-variant": "#39485a",
+            "inverse-primary": "#006d36",
+            "secondary-container": "#39485a",
+            "background": "#0b1326",
+            "on-error-container": "#ffdad6",
+            "surface-dim": "#0b1326",
+            "on-surface": "#dae2fd",
+            "on-tertiary-fixed-variant": "#5a4400",
+            "tertiary-fixed-dim": "#e4c373",
+            "on-primary-container": "#007239",
+            "surface-container": "#171f33",
+            "tertiary-fixed": "#ffdf96",
+            "secondary-fixed": "#d4e4fa",
+            "outline-variant": "#3d4a3e",
+            "error-container": "#93000a",
+            "primary-fixed-dim": "#4ee083",
+            "inverse-surface": "#dae2fd",
+            "on-error": "#690005",
+            "surface-container-lowest": "#060e20"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Outfit"
+            ],
+            "display": [
+              "Outfit"
+            ],
+            "body": [
+              "Outfit"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+    }
+    .timer-glow {
+      text-shadow: 0 2px 10px rgba(107, 251, 154, 0.15);
+    }
+    .mint-glow {
+      box-shadow: 0 0 20px rgba(74, 222, 128, 0.3);
+    }
+    /* Custom thin scrollbar for side panel */
+    .zen-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .zen-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .zen-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container/30 selection:text-primary-container overflow-hidden h-screen w-screen relative">
+<!-- Full-bleed Misty Pine Forest Background -->
+<div class="fixed inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A serene, atmospheric misty pine forest at dawn with tall evergreen trees emerging from soft, low-hanging fog. Cool slate-blue and deep emerald shadows dominate the scene, creating a calm, dark, nature-inspired Zen Glass aesthetic with soft diffused natural light filtering through the canopy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvVnu_IuXO74wwhm69C4QVA1PeHAoeFD-v6ZSqjZOXqUxmmCe9xBnca_eQ0W64IC73ETSAzArV3yoiDH8HBvmgq54JREzQv8YQFQ-abQyNdY6FSt9eFwFlIpS0CRXP91-qMyoiy1TrOoO9L9OcFwrx6Xd0UV_z4FqmgJV4ne6cWKC2rA4WAL2XlKLlWoAcpAg844SjxlxcYhSstGs9p810NZxm8Z20knlaGgASlbb0HTHyUhg2-O_4WBWXbg82wks"/>
+<div class="absolute inset-0 bg-black/25"></div>
+</div>
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 z-40 bg-transparent dark:bg-transparent">
+<div class="flex justify-between items-center w-full px-6 py-4">
+<a class="font-headline text-2xl font-bold tracking-tight text-primary-container dark:text-primary-container" href="#">
+        FocusSpace
+      </a>
+<div class="flex items-center gap-3">
+<button aria-label="Meditation" class="w-11 h-11 rounded-full flex items-center justify-center bg-primary/10 border border-primary/10 text-on-surface-variant hover:text-primary hover:bg-surface-variant/30 transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">self_improvement</span>
+</button>
+<button aria-label="Settings" class="w-11 h-11 rounded-full flex items-center justify-center bg-primary/10 border border-primary/10 text-on-surface-variant hover:text-primary hover:bg-surface-variant/30 transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Centered Timer Canvas (shifted left on desktop to accommodate 400px right side panel) -->
+<main class="relative z-10 h-full w-full flex flex-col items-center justify-center px-6 md:pr-[424px] transition-all duration-300">
+<div class="flex flex-col items-center gap-8">
+<!-- Mode Pill Tabs -->
+<div class="glass-panel bg-surface-container/45 border border-primary/10 rounded-full p-1.5 flex items-center gap-1 shadow-xl">
+<button class="mode-tab px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-primary-container/20 text-primary-container" data-mode="focus" type="button">
+          Focus
+        </button>
+<button class="mode-tab px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 text-on-surface-variant hover:text-primary" data-mode="short" type="button">
+          Short Break
+        </button>
+<button class="mode-tab px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 text-on-surface-variant hover:text-primary" data-mode="long" type="button">
+          Long Break
+        </button>
+</div>
+<!-- Timer Ring -->
+<div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full glass-panel bg-surface-container/30 border border-primary/10 flex flex-col items-center justify-center shadow-2xl">
+<!-- Subtle SVG Progress Ring -->
+<svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="47" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"></circle>
+<circle class="opacity-80" cx="50" cy="50" fill="none" r="47" stroke="#6bfb9a" stroke-dasharray="295.3" stroke-dashoffset="0" stroke-linecap="round" stroke-width="1.5"></circle>
+</svg>
+<span class="font-label text-[56px] md:text-[80px] font-semibold leading-none text-primary-container timer-glow tracking-tight" id="timer-display">
+          25:00
+        </span>
+<span class="font-label text-xs uppercase tracking-[0.15em] text-on-surface-variant mt-3" id="timer-label">
+          SESSION #1 · FOCUS
+        </span>
+</div>
+<!-- Primary Start Button -->
+<button class="bg-primary-container text-on-primary-fixed font-bold text-base px-10 py-3.5 rounded-full mint-glow hover:bg-primary-fixed-dim transition-all duration-200 active:scale-95" id="start-btn" type="button">
+        Start
+      </button>
+</div>
+</main>
+<!-- Right Glass Side Panel: Music -->
+<aside class="fixed top-[88px] bottom-[128px] right-6 w-[400px] max-w-[calc(100vw-3rem)] z-30 glass-panel bg-surface-container/45 border border-primary/10 rounded-[20px] shadow-2xl flex flex-col overflow-hidden">
+<div class="flex-1 overflow-y-auto zen-scroll p-5 flex flex-col gap-5">
+<!-- Panel Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<h2 class="font-headline text-2xl font-bold text-primary">Music</h2>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 border border-primary/10 text-xs font-medium text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+            YouTube
+          </span>
+</div>
+<button aria-label="Close Music Panel" class="w-9 h-9 rounded-full flex items-center justify-center bg-primary/10 border border-primary/10 text-on-surface-variant hover:text-primary hover:bg-surface-variant/30 transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Now Playing Card -->
+<div class="flex flex-col gap-3">
+<div class="relative aspect-video w-full rounded-[16px] overflow-hidden border border-primary/10 bg-surface-container-low">
+<img alt="lofi hip hop radio – beats to relax/study to" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvKKRx5OzaOGjMPzCSDaca74O_4RU4cLbMXfch_wUYav_wyce4Qi6GR8qBJPzTzfjkuq0WG-iJXCz61Tqt4nOG98JRKjpDDqapmmnpyAtv8awTTENh-dlBfnJOLZJskulKkhfEYQGGb5NobxzRnCFCHeKs2mggXO-3rxgVCmY_gTkJSgwRs5EG3zGVy6rebuEJJIinoO_qfD5zpBBTa9GkewWRPRBmScSahjJSOK7k38XsSxCUyLMhyD7gpxEodLo"/>
+<span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container/90 text-on-error-container text-[10px] font-label font-semibold tracking-wider uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+            LIVE
+          </span>
+</div>
+<div class="flex flex-col gap-0.5">
+<h3 class="text-sm font-semibold text-primary leading-snug line-clamp-1">
+            lofi hip hop radio – beats to relax/study to
+          </h3>
+<p class="text-xs text-on-surface-variant">Lofi Girl</p>
+</div>
+<!-- Controls Row -->
+<div class="flex items-center justify-center gap-5 pt-1">
+<button aria-label="Previous track" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">skip_previous</span>
+</button>
+<button aria-label="Play or Pause" class="w-12 h-12 rounded-full flex items-center justify-center bg-primary-container text-on-primary-fixed mint-glow hover:bg-primary-fixed-dim transition-all duration-200 active:scale-95" id="music-play-btn" type="button">
+<span class="material-symbols-outlined text-[26px]" id="music-play-icon" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button aria-label="Next track" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">skip_next</span>
+</button>
+</div>
+<!-- Volume Row -->
+<div class="flex items-center gap-3 pt-1">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">volume_up</span>
+<div class="relative flex-1 h-1 bg-primary/10 rounded-full overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 bg-primary-container rounded-full" id="volume-fill" style="width: 60%;"></div>
+<input aria-label="Volume" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" id="volume-slider" max="100" min="0" type="range" value="60"/>
+</div>
+<span class="font-label text-xs text-on-surface-variant w-9 text-right" id="volume-label">60%</span>
+</div>
+</div>
+<!-- Search Field & Compact Results -->
+<div class="flex flex-col gap-2.5">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none">search</span>
+<input class="w-full bg-primary/10 border border-primary/10 rounded-[10px] pl-9 pr-3 py-2 text-sm text-primary placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container/50 transition-colors" placeholder="Search YouTube…" type="text" value="rainy jazz"/>
+</div>
+<!-- 3 Compact Search Result Rows -->
+<div class="flex flex-col gap-1">
+<button class="flex items-center gap-3 p-1.5 rounded-[10px] hover:bg-primary/10 transition-colors text-left group" type="button">
+<img class="w-16 h-9 rounded-md object-cover shrink-0 bg-surface-container-low" data-alt="Cozy dimly lit jazz cafe interior at night with rain streaks on a large window, warm amber table lamps, and a steaming espresso cup in a calm dark Zen Glass aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_tkfjM62US85kvj5pE1C-Tj6L6QPeSETl180ze6CmxnpY7FTWwUSFFEVGAVIrl1VSD6wxC93JJrPs4YXfwE_7FpD55eifs829lcxehjz5Y3RfDsM6_-ZWNiV81oW2f2BBtTUPjrk4J_pVXocqVVMRbhMTpIYOYabOKh2MkrLaimrtF9jOWBPkzgm5cceR3x5lcjYnPL5ujCllrPt2Fblk5an_kHkitu3DUbbaRZGXBxgVv_vMX2BnhifpOtoZKVE"/>
+<div class="min-w-0 flex-1">
+<p class="text-xs font-medium text-primary truncate group-hover:text-primary-container transition-colors">Rainy Night Coffee Shop Jazz</p>
+<p class="text-[11px] text-on-surface-variant truncate">Cafe Music BGM</p>
+</div>
+</button>
+<button class="flex items-center gap-3 p-1.5 rounded-[10px] bg-primary/10 transition-colors text-left group" type="button">
+<img class="w-16 h-9 rounded-md object-cover shrink-0 bg-surface-container-low" data-alt="Softly glowing vinyl record player beside a rain-splattered window overlooking blurred city lights at midnight, moody slate-blue and warm mint accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7S9h2YldX5fARH8MHqYy1imFHHIx3xokqiQ8irNrw-5WcwNz9H2X6S7FKX1cZEluoq6hN7bEssu951IyFKzvHwW8t_OvBadII4DVpcdiAUWfgQXMeN-1ZQcsKu_lOXSVOQgsTyF9vitSBhrOV9ZJrTRyCBENo9vZRoYoWttJwIDdSFCN-QPiZaafpEQabQKgUhyeWyi_biMFetk1S6jsJRNtVUi5WAi2ytjECjqX6ID3gGavX4or3LRNC3tYDwSw"/>
+<div class="min-w-0 flex-1">
+<p class="text-xs font-medium text-primary truncate">Smooth Rainy Jazz &amp; Fireplace</p>
+<p class="text-[11px] text-on-surface-variant truncate">Relaxing Jazz Radio</p>
+</div>
+</button>
+<button class="flex items-center gap-3 p-1.5 rounded-[10px] hover:bg-primary/10 transition-colors text-left group" type="button">
+<img class="w-16 h-9 rounded-md object-cover shrink-0 bg-surface-container-low" data-alt="Minimalist grand piano in a quiet dark studio with soft moonlight and gentle rain outside, serene atmospheric lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiFQAxrJQ22ATLfJ4uonxPrru1GeDUQp0ksL17Xf4TrUayRsDu0kd3FrirUUBIpbAP0aiznCuALzinOfZeW_aFBwGgYMqhLVRKahXcQSwq-dYGY00DQNfJb6Z4yWLA_tMVplH9BTPLp0rile1OL5yhL7gtNC027yp3M2DkAoes5YZtOofYgmFAXX8jBRd4GxutcRoWpRG4kGbosgnF54Iq30pimItpvyYfZiirmcX4GX7WidLRMXzfOjzZP8pX9Go"/>
+<div class="min-w-0 flex-1">
+<p class="text-xs font-medium text-primary truncate group-hover:text-primary-container transition-colors">Midnight Saxophone &amp; Rain</p>
+<p class="text-[11px] text-on-surface-variant truncate">Jazz &amp; Blues</p>
+</div>
+</button>
+</div>
+</div>
+<!-- Curated Streams -->
+<div class="flex flex-col gap-2.5">
+<span class="font-label text-xs uppercase tracking-[0.15em] text-on-surface-variant">
+          CURATED STREAMS
+        </span>
+<div class="flex flex-col gap-1.5">
+<!-- Active Stream: Lofi Girl -->
+<button class="flex items-center justify-between gap-3 p-2 rounded-[10px] bg-primary-container/10 border border-primary-container/20 text-left transition-all" type="button">
+<div class="flex items-center gap-3 min-w-0">
+<img alt="Lofi Girl" class="w-10 h-10 rounded-lg object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvKKRx5OzaOGjMPzCSDaca74O_4RU4cLbMXfch_wUYav_wyce4Qi6GR8qBJPzTzfjkuq0WG-iJXCz61Tqt4nOG98JRKjpDDqapmmnpyAtv8awTTENh-dlBfnJOLZJskulKkhfEYQGGb5NobxzRnCFCHeKs2mggXO-3rxgVCmY_gTkJSgwRs5EG3zGVy6rebuEJJIinoO_qfD5zpBBTa9GkewWRPRBmScSahjJSOK7k38XsSxCUyLMhyD7gpxEodLo"/>
+<span class="text-sm font-medium text-primary-container truncate">Lofi Girl</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-primary-container shrink-0">graphic_eq</span>
+</button>
+<!-- Jazz Café -->
+<button class="flex items-center gap-3 p-2 rounded-[10px] hover:bg-primary/10 border border-transparent text-left transition-all" type="button">
+<img class="w-10 h-10 rounded-lg object-cover shrink-0 bg-surface-container-low" data-alt="Warmly lit wooden jazz cafe counter with acoustic guitar and espresso machine at night, calm dark atmospheric tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACQv-BMDdEYR2GkFGtv3RfIl_yDod10voWtmss46-sZv1KmhbFUU0q1WPbu1gR2TxxDqxcNSaE59nPdlO76UI6-oL2Q1xIfJxecPoxxnlz2Mm8URyfQAH-_ZAYAEuxbk-VHiVxgkKoDkSyqfBsBqhaZzgyfyRPkIWzAy4ecq5FXPfPz13re750UoSalZrVM0JVsqIsmHaBLsFNRBAajzvAAVPhudsUieUv3s7VuiIzxVjKcqabXcS3eWwUuYiVpAs"/>
+<span class="text-sm font-medium text-on-surface truncate">Jazz Café</span>
+</button>
+<!-- Synthwave Radio -->
+<button class="flex items-center gap-3 p-2 rounded-[10px] hover:bg-primary/10 border border-transparent text-left transition-all" type="button">
+<img class="w-10 h-10 rounded-lg object-cover shrink-0 bg-surface-container-low" data-alt="Minimalist retro-futuristic night horizon with subtle neon mint and deep slate-blue grid lines, calm synthwave aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ6ImLOjI-HuN9i1aZmLZHZzfcOFxJAXZ1yS7cGuGdbxSZYkfwXt3mES50_hNxcTG3LYMAm0up3RE4Pu-IrACBTZFrkknIEQCMMpM3ifyi0x_8cu-4hdhAcFHEXrWxFAW5zkMJctBTwgqXo8hmw5oBwIc210CTNvbBHVSryKRIsPfHmyD7qQRydRnCQYkX0a7bCxiL-yQJsGp2dyx7UOHO6rcqkNZwA940tie6lpeHb2kyLniZRRNIA1wuC1sXwLs"/>
+<span class="text-sm font-medium text-on-surface truncate">Synthwave Radio</span>
+</button>
+<!-- Piano Rain -->
+<button class="flex items-center gap-3 p-2 rounded-[10px] hover:bg-primary/10 border border-transparent text-left transition-all" type="button">
+<img class="w-10 h-10 rounded-lg object-cover shrink-0 bg-surface-container-low" data-alt="Close-up of dark piano keys with soft window light and raindrops on glass in the background, tranquil dark mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsknVyhueMrAF7Wp8fqSqlSubr_j2Rnd7RM4n9gH_pJ77AdFl_Wh3Hnr_ELY60QgBa99wSg_G6_lqcJ4lrbjae9pEuS4IJwGeGZsk4mEDoyvBDD9Vy87fOQiFJKwUXHryUXR7aOJLv7XDSonYmI64aOjEBc0slaPMOpmCrspijp9I5RQzGfkcohrCbNbXhKzD8wn2zwH5tY4bs5i3JsgtcLL_Lm5q2p9jFI4ojN2YtCchtdzi5FgawVSlPQ7erVDc"/>
+<span class="text-sm font-medium text-on-surface truncate">Piano Rain</span>
+</button>
+</div>
+</div>
+<!-- Bottom YouTube Link Input -->
+<div class="pt-1 mt-auto">
+<div class="flex items-center gap-2 bg-primary/10 border border-primary/10 rounded-[10px] p-1.5 pl-3">
+<input class="flex-1 min-w-0 bg-transparent border-0 p-0 text-xs text-primary placeholder:text-on-surface-variant focus:ring-0" placeholder="Paste a YouTube link (video, playlist or live)" type="text"/>
+<button class="bg-primary-container text-on-primary-fixed font-bold text-xs px-4 py-1.5 rounded-full hover:bg-primary-fixed-dim transition-all active:scale-95 shrink-0" type="button">
+            Play
+          </button>
+</div>
+</div>
+</div>
+</aside>
+<!-- BottomNavBar (Floating Glass Dock) -->
+<nav aria-label="Workspace tools" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-3 py-2 bg-surface-container/45 dark:bg-surface-container/45 backdrop-blur-xl rounded-full border border-outline-variant/20 dark:border-outline-variant/20 shadow-2xl">
+<button aria-label="Music" class="flex items-center justify-center bg-primary-container/20 dark:bg-primary-container/20 text-primary-container dark:text-primary-container rounded-full p-3 mint-glow transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">music_note</span>
+</button>
+<button aria-label="Ambient" class="flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant rounded-full p-3 hover:bg-surface-variant/30 dark:hover:bg-surface-variant/30 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">forest</span>
+</button>
+<button aria-label="Tasks" class="flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant rounded-full p-3 hover:bg-surface-variant/30 dark:hover:bg-surface-variant/30 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">check_circle</span>
+</button>
+<button aria-label="Background" class="flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant rounded-full p-3 hover:bg-surface-variant/30 dark:hover:bg-surface-variant/30 hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">wallpaper</span>
+</button>
+</nav>
+<script>
+    // Mode tab switching
+    const modeTabs = document.querySelectorAll('.mode-tab');
+    const timerDisplay = document.getElementById('timer-display');
+    const timerLabel = document.getElementById('timer-label');
+    const modes = {
+      focus: { time: '25:00', label: 'SESSION #1 · FOCUS' },
+      short: { time: '05:00', label: 'SHORT BREAK' },
+      long: { time: '15:00', label: 'LONG BREAK' }
+    };
+
+    modeTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        modeTabs.forEach((t) => {
+          t.classList.remove('bg-primary-container/20', 'text-primary-container');
+          t.classList.add('text-on-surface-variant');
+        });
+        tab.classList.add('bg-primary-container/20', 'text-primary-container');
+        tab.classList.remove('text-on-surface-variant');
+        const mode = modes[tab.dataset.mode];
+        if (mode) {
+          timerDisplay.textContent = mode.time;
+          timerLabel.textContent = mode.label;
+        }
+      });
+    });
+
+    // Music play/pause toggle
+    const musicPlayBtn = document.getElementById('music-play-btn');
+    const musicPlayIcon = document.getElementById('music-play-icon');
+    musicPlayBtn.addEventListener('click', () => {
+      const isPaused = musicPlayIcon.textContent.trim() === 'pause';
+      musicPlayIcon.textContent = isPaused ? 'play_arrow' : 'pause';
+    });
+
+    // Volume slider sync
+    const volumeSlider = document.getElementById('volume-slider');
+    const volumeFill = document.getElementById('volume-fill');
+    const volumeLabel = document.getElementById('volume-label');
+    volumeSlider.addEventListener('input', (e) => {
+      const val = e.target.value;
+      volumeFill.style.width = `${val}%`;
+      volumeLabel.textContent = `${val}%`;
+    });
+  </script>
+</body></html>

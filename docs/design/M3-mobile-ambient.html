@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>FocusSpace — Ambient Sounds</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#795f1a",
+            "surface-tint": "#4ee083",
+            "on-tertiary-fixed": "#251a00",
+            "secondary-fixed-dim": "#b9c8de",
+            "on-surface-variant": "#bccabb",
+            "tertiary-fixed": "#ffdf96",
+            "error-container": "#93000a",
+            "on-primary-fixed-variant": "#005227",
+            "surface-container-low": "#131b2e",
+            "on-primary": "#003919",
+            "surface-container-high": "#222a3d",
+            "inverse-primary": "#006d36",
+            "surface-dim": "#0b1326",
+            "on-secondary-fixed-variant": "#39485a",
+            "primary": "#f7fff4",
+            "tertiary": "#fffbff",
+            "error": "#ffb4ab",
+            "on-secondary-fixed": "#0d1c2d",
+            "surface-container-lowest": "#060e20",
+            "secondary-fixed": "#d4e4fa",
+            "background": "#0b1326",
+            "surface-bright": "#31394d",
+            "on-tertiary-fixed-variant": "#5a4400",
+            "on-error": "#690005",
+            "surface-container": "#171f33",
+            "on-secondary": "#233143",
+            "primary-container": "#6bfb9a",
+            "on-surface": "#dae2fd",
+            "tertiary-container": "#ffdc8a",
+            "on-primary-container": "#007239",
+            "surface": "#0b1326",
+            "outline-variant": "#3d4a3e",
+            "secondary": "#b9c8de",
+            "on-primary-fixed": "#00210c",
+            "primary-fixed": "#6efe9c",
+            "surface-variant": "#2d3449",
+            "on-error-container": "#ffdad6",
+            "surface-container-highest": "#2d3449",
+            "inverse-surface": "#dae2fd",
+            "inverse-on-surface": "#283044",
+            "primary-fixed-dim": "#4ee083",
+            "on-secondary-container": "#a7b6cc",
+            "on-tertiary": "#3e2e00",
+            "secondary-container": "#39485a",
+            "on-background": "#dae2fd",
+            "tertiary-fixed-dim": "#e4c373",
+            "outline": "#869486"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Outfit"
+            ],
+            "display": [
+              "Outfit"
+            ],
+            "body": [
+              "Outfit"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    input[type="range"].zen-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      border-radius: 9999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].zen-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #6bfb9a;
+      box-shadow: 0 0 10px rgba(107, 251, 154, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].zen-slider::-webkit-slider-thumb:active {
+      transform: scale(1.2);
+    }
+    input[type="range"].zen-slider.slider-off::-webkit-slider-thumb {
+      background: #bccabb;
+      box-shadow: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container/30 selection:text-primary-container overflow-hidden">
+<div class="relative mx-auto w-full max-w-[390px] h-[844px] overflow-hidden shadow-2xl bg-surface-container-lowest">
+<!-- Full-bleed Misty Pine Forest Background -->
+<img alt="Misty pine forest" class="absolute inset-0 w-full h-full object-cover" data-alt="A serene, atmospheric photograph of a misty pine forest at dawn, tall evergreen trees fading into soft rolling fog, deep slate-blue and dark forest shadows with subtle cool morning light filtering through the canopy, calm zen nature aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbGQI6a2Mnc1nhcWlFkCyK4Dh0rpYS3g8AFXW16h4lTpvTsTApQ5kpXn4WVOaSjSVoN_d8RBjLbTljUMxK6f3p15rxSPuf-ArmwnlRW795GUFGFG7HPvNWkPHdxiOPfXzzz4IctfbCabYvtJHXavLSA4sojQO7sUhmProjcDTB60U2zpuDX0CXd3y1GQU3098V0cAOWLgAnGfiQ2UGWAnE5iBB8UXrDSqFdlFP7zHnReWAL-kzagw-hk_n2t1ogvQ"/>
+<!-- 25% Dark Overlay -->
+<div class="absolute inset-0 bg-surface-container-lowest/25"></div>
+<!-- Top ~15% Viewport: Dimmed Header & Top Edge of Timer Ring -->
+<div class="relative z-10 h-[15%] w-full flex flex-col justify-between overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-transparent flex justify-between items-center w-full px-6 py-4">
+<span class="font-headline text-2xl font-bold tracking-tight text-primary-container">FocusSpace</span>
+<div class="flex items-center gap-2">
+<button aria-label="Meditation" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant/30 hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">self_improvement</span>
+</button>
+<button aria-label="Settings" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-variant/30 hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+</button>
+</div>
+</header>
+<!-- Top Edge of Circular Timer Ring -->
+<div class="w-full flex justify-center translate-y-6 pointer-events-none">
+<div class="w-64 h-64 rounded-full border-2 border-primary-container/30 shadow-[0_0_24px_rgba(107,251,154,0.12)] flex items-start justify-center pt-5">
+<span class="font-label text-[11px] tracking-[0.15em] uppercase text-on-surface-variant/70">DEEP FOCUS</span>
+</div>
+</div>
+<!-- Light Scrim over top 15% -->
+<div class="absolute inset-0 bg-surface-container-lowest/40 pointer-events-none"></div>
+</div>
+<!-- Bottom Sheet (~85% height) -->
+<section aria-label="Ambient Sounds" class="relative z-20 h-[85%] w-full bg-surface-container/70 backdrop-blur-xl rounded-t-[24px] border-t border-on-surface/10 shadow-[0_-8px_32px_rgba(0,0,0,0.45)] flex flex-col px-4 pb-6">
+<!-- Centered Drag Handle Bar -->
+<div class="w-full flex justify-center pt-3 pb-2 shrink-0">
+<div class="w-10 h-1 rounded-full bg-on-surface/25"></div>
+</div>
+<!-- 1. Header Row -->
+<div class="flex items-center justify-between py-2 shrink-0">
+<h1 class="font-headline text-[20px] font-bold text-on-surface tracking-tight">Ambient Sounds</h1>
+<button aria-label="Close Ambient Sounds" class="w-11 h-11 rounded-full bg-on-surface/10 border border-on-surface/10 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-on-surface/15 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- 2. Master Row -->
+<div class="mt-2 mb-3 p-3 rounded-[14px] bg-surface-container-high/40 border border-on-surface/10 flex items-center gap-3 shrink-0">
+<span class="text-sm font-medium text-on-surface shrink-0">Master</span>
+<div class="flex-1 flex items-center gap-2.5">
+<input aria-label="Master volume" class="zen-slider w-full" id="master-slider" max="100" min="0" style="background: linear-gradient(to right, #6bfb9a 80%, rgba(218, 226, 253, 0.12) 80%);" type="range" value="80"/>
+<span class="font-label text-xs text-primary-container w-9 text-right shrink-0" id="master-value">80%</span>
+</div>
+<div class="flex items-center gap-2 shrink-0 pl-1 border-l border-on-surface/10">
+<span class="text-xs font-medium text-on-surface-variant">Mute all</span>
+<button aria-checked="false" aria-label="Mute all" class="w-11 h-6 rounded-full bg-on-surface/10 p-0.5 transition-colors duration-200 flex items-center" id="mute-all-toggle" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-surface-variant transition-transform duration-200 translate-x-0"></span>
+</button>
+</div>
+</div>
+<!-- 3. Horizontal Scrollable Preset Chips (44px tall) -->
+<div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1 mb-3 shrink-0">
+<button class="preset-chip h-11 px-4 rounded-full text-sm font-medium whitespace-nowrap flex items-center gap-2 bg-primary-container/20 text-primary-container border border-primary-container/40 active:scale-95 transition-all duration-200" data-preset="rainy-cafe" type="button">
+<span class="material-symbols-outlined text-[18px]">local_cafe</span>
+<span>Rainy Café</span>
+</button>
+<button class="preset-chip h-11 px-4 rounded-full text-sm font-medium whitespace-nowrap flex items-center gap-2 bg-on-surface/10 text-on-surface-variant border border-on-surface/10 hover:text-on-surface active:scale-95 transition-all duration-200" data-preset="forest-camp" type="button">
+<span class="material-symbols-outlined text-[18px]">forest</span>
+<span>Forest Camp</span>
+</button>
+<button class="preset-chip h-11 px-4 rounded-full text-sm font-medium whitespace-nowrap flex items-center gap-2 bg-on-surface/10 text-on-surface-variant border border-on-surface/10 hover:text-on-surface active:scale-95 transition-all duration-200" data-preset="ocean-night" type="button">
+<span class="material-symbols-outlined text-[18px]">waves</span>
+<span>Ocean Night</span>
+</button>
+</div>
+<!-- 4. 8 Sound Rows (Scrollable List) -->
+<div class="flex-1 overflow-y-auto no-scrollbar space-y-2 pr-0.5" id="sound-list">
+<!-- Sound rows rendered via JS for clean state & interaction -->
+</div>
+</section>
+</div>
+<script>
+    const sounds = [
+      { id: 'rain', name: 'Rain', icon: 'water_drop', on: true, value: 70 },
+      { id: 'thunder', name: 'Thunder', icon: 'thunderstorm', on: true, value: 25 },
+      { id: 'wind', name: 'Wind', icon: 'air', on: false, value: 40 },
+      { id: 'forest', name: 'Forest & Birds', icon: 'forest', on: false, value: 55 },
+      { id: 'campfire', name: 'Campfire', icon: 'local_fire_department', on: false, value: 60 },
+      { id: 'ocean', name: 'Ocean Waves', icon: 'waves', on: false, value: 50 },
+      { id: 'cafe', name: 'Café', icon: 'local_cafe', on: true, value: 45 },
+      { id: 'keyboard', name: 'Keyboard', icon: 'keyboard', on: false, value: 35 }
+    ];
+
+    const soundListEl = document.getElementById('sound-list');
+    const masterSlider = document.getElementById('master-slider');
+    const masterValue = document.getElementById('master-value');
+    const muteAllToggle = document.getElementById('mute-all-toggle');
+    let isMuted = false;
+
+    function sliderBg(val, active) {
+      const fill = active && !isMuted ? '#6bfb9a' : 'rgba(218, 226, 253, 0.25)';
+      return `linear-gradient(to right, ${fill} ${val}%, rgba(218, 226, 253, 0.1) ${val}%)`;
+    }
+
+    function renderSounds() {
+      soundListEl.innerHTML = sounds.map((s) => {
+        const active = s.on && !isMuted;
+        const rowBg = active
+          ? 'bg-primary-container/10 border-primary-container/20'
+          : 'bg-surface-container-high/30 border-on-surface/5 opacity-70';
+        const iconTile = active
+          ? 'bg-primary-container/20 text-primary-container'
+          : 'bg-on-surface/10 text-on-surface-variant';
+        const toggleBg = s.on ? 'bg-primary-container' : 'bg-on-surface/15';
+        const toggleKnob = s.on
+          ? 'bg-on-primary-fixed translate-x-5'
+          : 'bg-on-surface-variant translate-x-0';
+
+        return `
+          <div class="min-h-[64px] px-3 py-2 rounded-[12px] border flex items-center gap-3 transition-all duration-200 ${rowBg}">
+            <div class="w-11 h-11 rounded-full flex items-center justify-center shrink-0 transition-colors ${iconTile}">
+              <span class="material-symbols-outlined text-[20px]">${s.icon}</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-center gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium ${active ? 'text-on-surface' : 'text-on-surface-variant'} truncate">${s.name}</span>
+                <span class="font-label text-xs ${active ? 'text-primary-container' : 'text-on-surface-variant'}">${s.value}%</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="${s.value}"
+                data-sound-slider="${s.id}"
+                aria-label="${s.name} volume"
+                class="zen-slider w-full ${active ? '' : 'slider-off'}"
+                style="background: ${sliderBg(s.value, s.on)};"
+              >
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked="${s.on}"
+              aria-label="Toggle ${s.name}"
+              data-sound-toggle="${s.id}"
+              class="w-11 h-6 rounded-full p-0.5 shrink-0 flex items-center transition-colors duration-200 ${toggleBg}"
+            >
+              <span class="w-5 h-5 rounded-full transition-transform duration-200 ${toggleKnob}"></span>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    soundListEl.addEventListener('input', (e) => {
+      const id = e.target.getAttribute('data-sound-slider');
+      if (!id) return;
+      const item = sounds.find((s) => s.id === id);
+      if (!item) return;
+      item.value = Number(e.target.value);
+      if (item.value > 0 && !item.on) item.on = true;
+      renderSounds();
+    });
+
+    soundListEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sound-toggle]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-sound-toggle');
+      const item = sounds.find((s) => s.id === id);
+      if (!item) return;
+      item.on = !item.on;
+      renderSounds();
+    });
+
+    masterSlider.addEventListener('input', (e) => {
+      const val = e.target.value;
+      masterValue.textContent = `${val}%`;
+      masterSlider.style.background = `linear-gradient(to right, #6bfb9a ${val}%, rgba(218, 226, 253, 0.12) ${val}%)`;
+    });
+
+    muteAllToggle.addEventListener('click', () => {
+      isMuted = !isMuted;
+      muteAllToggle.setAttribute('aria-checked', String(isMuted));
+      const knob = muteAllToggle.querySelector('span');
+      if (isMuted) {
+        muteAllToggle.classList.remove('bg-on-surface/10');
+        muteAllToggle.classList.add('bg-primary-container');
+        knob.classList.remove('bg-on-surface-variant', 'translate-x-0');
+        knob.classList.add('bg-on-primary-fixed', 'translate-x-5');
+      } else {
+        muteAllToggle.classList.add('bg-on-surface/10');
+        muteAllToggle.classList.remove('bg-primary-container');
+        knob.classList.add('bg-on-surface-variant', 'translate-x-0');
+        knob.classList.remove('bg-on-primary-fixed', 'translate-x-5');
+      }
+      renderSounds();
+    });
+
+    document.querySelectorAll('.preset-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.preset-chip').forEach((c) => {
+          c.className = 'preset-chip h-11 px-4 rounded-full text-sm font-medium whitespace-nowrap flex items-center gap-2 bg-on-surface/10 text-on-surface-variant border border-on-surface/10 hover:text-on-surface active:scale-95 transition-all duration-200';
+        });
+        chip.className = 'preset-chip h-11 px-4 rounded-full text-sm font-medium whitespace-nowrap flex items-center gap-2 bg-primary-container/20 text-primary-container border border-primary-container/40 active:scale-95 transition-all duration-200';
+      });
+    });
+
+    renderSounds();
+  </script>
+</body></html>

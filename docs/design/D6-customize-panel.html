@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FocusSpace — Customize</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-primary": "#006d36",
+            "surface-container-low": "#131b2e",
+            "on-tertiary-fixed": "#251a00",
+            "surface-container-highest": "#2d3449",
+            "on-primary": "#003919",
+            "primary": "#f7fff4",
+            "surface": "#0b1326",
+            "secondary-container": "#39485a",
+            "tertiary": "#fffbff",
+            "on-secondary-fixed-variant": "#39485a",
+            "outline-variant": "#3d4a3e",
+            "on-surface-variant": "#bccabb",
+            "inverse-surface": "#dae2fd",
+            "background": "#0b1326",
+            "on-primary-container": "#007239",
+            "error-container": "#93000a",
+            "surface-container": "#171f33",
+            "surface-container-high": "#222a3d",
+            "outline": "#869486",
+            "secondary": "#b9c8de",
+            "primary-container": "#6bfb9a",
+            "inverse-on-surface": "#283044",
+            "error": "#ffb4ab",
+            "tertiary-fixed-dim": "#e4c373",
+            "on-surface": "#dae2fd",
+            "primary-fixed": "#6efe9c",
+            "on-error-container": "#ffdad6",
+            "surface-tint": "#4ee083",
+            "tertiary-container": "#ffdc8a",
+            "primary-fixed-dim": "#4ee083",
+            "surface-container-lowest": "#060e20",
+            "secondary-fixed": "#d4e4fa",
+            "on-error": "#690005",
+            "on-primary-fixed-variant": "#005227",
+            "on-background": "#dae2fd",
+            "surface-bright": "#31394d",
+            "on-tertiary-container": "#795f1a",
+            "tertiary-fixed": "#ffdf96",
+            "on-secondary-fixed": "#0d1c2d",
+            "surface-dim": "#0b1326",
+            "secondary-fixed-dim": "#b9c8de",
+            "on-tertiary-fixed-variant": "#5a4400",
+            "on-primary-fixed": "#00210c",
+            "surface-variant": "#2d3449",
+            "on-tertiary": "#3e2e00",
+            "on-secondary": "#233143",
+            "on-secondary-container": "#a7b6cc"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Outfit"
+            ],
+            "display": [
+              "Outfit"
+            ],
+            "body": [
+              "Outfit"
+            ],
+            "label": [
+              "JetBrains Mono"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .timer-glow {
+      text-shadow: 0 2px 10px rgba(107, 251, 154, 0.15);
+    }
+    .mint-glow {
+      box-shadow: 0 0 20px rgba(74, 222, 128, 0.3);
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    }
+    .glass-dock-active {
+      box-shadow: 0 0 18px rgba(107, 251, 154, 0.22);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-hidden select-none h-screen w-screen relative">
+<!-- Full-bleed Nature Background -->
+<div class="fixed inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A serene, wide-angle landscape photograph of a calm ocean at dusk with gentle glassy ripples reflecting deep slate-blue and muted indigo twilight skies. Soft mist hovers along the distant horizon, creating a tranquil, meditative, and minimalist atmosphere. The dark, moody nature aesthetic pairs with a subtle emerald-mint ambient undertone, evoking quiet focus and evening stillness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-otnJcqPr5h0c9slyIFFVO2QFhP4yBU5J0BRNokpM87BS5R8oWBR6jE2bHwhZh73ZY2PbEzzJQJCpbAfhoau41fnMJL_hMImpjstg1tCoX7B-EZu6oR8oWhvhIlMaDozz20gl9kXWoTnrpwHMcL88tnDu_r1qPqHttRSPJQQYswQidRWNYBBGoXJ0X_Y27N1jdS-1Rn9YzKonQRFvztFYk-5gUjKt1e_uEPE46Z16RgWdO63UP-IVCAVER4jcpsk"/>
+<div class="absolute inset-0 bg-surface-container-lowest/25 transition-opacity duration-300" id="bg-overlay"></div>
+</div>
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 z-30 docked full-width bg-transparent dark:bg-transparent flex justify-between items-center w-full px-6 py-4">
+<a class="font-headline text-2xl font-bold tracking-tight text-primary-container dark:text-primary-container" href="#">FocusSpace</a>
+<div class="flex items-center gap-3">
+<button aria-label="Mindfulness" class="w-11 h-11 rounded-full bg-primary/10 border border-primary/10 flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-variant/30 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">self_improvement</span>
+</button>
+<button aria-label="Settings" class="w-11 h-11 rounded-full bg-primary/10 border border-primary/10 flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-variant/30 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="relative z-10 h-full w-full flex items-center justify-center lg:pr-[424px] px-6 transition-all duration-300">
+<div class="flex flex-col items-center justify-center gap-8">
+<!-- Mode Pill Tabs -->
+<div class="glass-panel rounded-full p-1.5 flex items-center gap-1">
+<button class="px-5 py-2 rounded-full text-sm font-medium bg-primary-container/20 text-primary-container transition-all duration-200" type="button">Focus</button>
+<button class="px-5 py-2 rounded-full text-sm font-medium text-on-surface-variant hover:text-primary transition-all duration-200" type="button">Short Break</button>
+<button class="px-5 py-2 rounded-full text-sm font-medium text-on-surface-variant hover:text-primary transition-all duration-200" type="button">Long Break</button>
+</div>
+<!-- Centered Timer Ring -->
+<div class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-full flex flex-col items-center justify-center glass-panel">
+<svg class="absolute inset-0 w-full h-full -rotate-90 p-2" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="46" stroke="rgba(255,255,255,0.08)" stroke-width="2"></circle>
+<circle cx="50" cy="50" fill="none" r="46" stroke="#6bfb9a" stroke-dasharray="289" stroke-dashoffset="0" stroke-linecap="round" stroke-width="2.2"></circle>
+</svg>
+<span class="font-label text-xs uppercase tracking-[0.15em] text-on-surface-variant mb-2">SESSION #1 · FOCUS</span>
+<div class="font-label text-[56px] sm:text-[80px] leading-none font-semibold text-primary-container timer-glow tracking-tight">25:00</div>
+</div>
+<!-- Start CTA -->
+<button class="px-10 py-3.5 rounded-full bg-primary-container text-on-primary-fixed font-bold text-base tracking-wide mint-glow hover:bg-primary-fixed-dim active:scale-95 transition-all duration-200 flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span>Start</span>
+</button>
+</div>
+</main>
+<!-- Right Glass Side Panel (400px) -->
+<aside class="fixed top-20 right-6 bottom-6 w-[400px] max-w-[calc(100vw-3rem)] z-40 glass-panel rounded-[20px] flex flex-col overflow-hidden">
+<!-- Panel Header -->
+<div class="flex items-center justify-between px-6 pt-6 pb-4 shrink-0">
+<h2 class="font-headline text-2xl font-bold text-primary tracking-tight">Customize</h2>
+<button aria-label="Close panel" class="w-10 h-10 rounded-full bg-primary/10 border border-primary/10 flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-variant/30 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Segmented Pill Tabs -->
+<div class="px-6 pb-4 shrink-0">
+<div class="bg-surface-container-lowest/40 border border-primary/10 rounded-full p-1 grid grid-cols-2 gap-1">
+<button class="py-2 rounded-full text-sm font-medium bg-primary-container/20 text-primary-container transition-all duration-200" type="button">Background</button>
+<button class="py-2 rounded-full text-sm font-medium text-on-surface-variant hover:text-primary transition-all duration-200" type="button">Timer</button>
+</div>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto custom-scrollbar px-6 pb-6 space-y-7">
+<!-- SCENES Section -->
+<section class="space-y-3.5">
+<h3 class="font-label text-xs uppercase tracking-[0.15em] text-on-surface-variant">SCENES</h3>
+<div class="grid grid-cols-2 gap-3">
+<!-- 1. Pine Forest -->
+<button class="group text-left space-y-1.5 focus:outline-none" type="button">
+<div class="relative aspect-[16/10] w-full rounded-DEFAULT overflow-hidden border border-primary/10 group-hover:border-primary/30 transition-all">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A misty pine forest at dawn with tall evergreen trees emerging through soft silver-blue fog. Moody, tranquil dark-mode nature photography with deep slate shadows and subtle emerald pine needles, evoking calm focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZDH3QF4xJT-YCV2-FJAxjy7YeoRkjGRb1mq12jFGS2tkT2PbD5f5YCpzRkIVLG_8OBfqBwhRIxwolGWky-fOh5hxuAAl_PBGnU53Ez_bCVgO8MW4089Vkv_4-58Bd_N6kbFohUVdK-lswE5Gk1VCxgG1qevyT_IWC95dBw5u620gipXjSEr2KrQXhLuc0t7va1Oy8o9tuVYlg5d4Hya3B7QPhrjI7CP6NWmlFcKPUEz4JaOd61qfHD6xPbdXm3Jo"/>
+</div>
+<span class="block text-xs font-medium text-on-surface-variant group-hover:text-primary transition-colors">Pine Forest</span>
+</button>
+<!-- 2. Ocean (Selected) -->
+<button class="group text-left space-y-1.5 focus:outline-none" type="button">
+<div class="relative aspect-[16/10] w-full rounded-DEFAULT overflow-hidden border-2 border-primary-container shadow-lg transition-all">
+<img class="w-full h-full object-cover" data-alt="A calm ocean at dusk with smooth, glassy water reflecting deep indigo and slate-blue twilight skies. Minimalist, serene dark-mode seascape with soft horizon mist and tranquil evening atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNTBa5zTW--iUPZwVbiVcs6VuQ5bp1SHJLkIUeW64PyPiWHuXOZk5cT6ouLjMs7Odmudvm-7PWFKqHlDT4Vqht3b5d2V701ZfcKFrDiIry8uFuCyv06gFFvraiI7gZXbyxtfRUsC2NFOuuH3QaG4x4DYDp43XmRX9IuN-WcVl3c4XNTbJ6xpQeAurYcaMqoDh_bJbEkfj-ajzrnAOjYXzRD7YUlz3PWcI8KLjLcGYZr0RpgvcNK24cyGy3w4bMJSM"/>
+<span class="absolute top-2 right-2 w-5 h-5 rounded-full bg-primary-container text-on-primary-fixed flex items-center justify-center shadow">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'wght' 600;">check</span>
+</span>
+</div>
+<span class="block text-xs font-medium text-primary-container">Ocean</span>
+</button>
+<!-- 3. Mountains -->
+<button class="group text-left space-y-1.5 focus:outline-none" type="button">
+<div class="relative aspect-[16/10] w-full rounded-DEFAULT overflow-hidden border border-primary/10 group-hover:border-primary/30 transition-all">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Majestic dark mountain peaks shrouded in low-hanging evening clouds under a deep twilight sky. Quiet, atmospheric alpine landscape with cool slate tones and crisp minimalist composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJeHxM9hJVTmNGP3xJAHaHbCAgQf4gQTRMJeZntzziAkXCTUrPRWgix7lrIBzHW3oy3iCu0uE0wnp6sqmtKvFUy5_58GGBrcOeHnlgT6TzreB5sFYHPoBMMxaPL9JPCum9nEjUDOGvZLk5JjgGasgHTTCzMig5fEDwduEPLhmfwfg_QWBJsfXQNW6Jfa5uz4KliuJ8ynRR4nf0ummQNNQ8BTJRBsTLSrTziVv91cDYrZDRT-2s0CVZ0GY-B3MWSGw"/>
+</div>
+<span class="block text-xs font-medium text-on-surface-variant group-hover:text-primary transition-colors">Mountains</span>
+</button>
+<!-- 4. Beach -->
+<button class="group text-left space-y-1.5 focus:outline-none" type="button">
+<div class="relative aspect-[16/10] w-full rounded-DEFAULT overflow-hidden border border-primary/10 group-hover:border-primary/30 transition-all">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A quiet, empty sandy beach at twilight with gentle white-foam waves lapping against dark wet sand. Serene, moody coastal photography in deep slate-blue and soft silver-gray tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtkLlFTqU9A078C87EzPUiZA-Ph4L0BlZnoj4ngGwNOix3t_f9PYYNhFof1BkWLCsSACJw2jPJxaj1FIg7dVhs59K1GgALO1_TurnaqrnKFh5cbsBaAN9gP5WGPCksGFUMRt6IdPfpHV1JrmKInzEZVKL1bmNi0PmHirZACtAptUGPxDlUCaVm2aKEPIBnZwStE4Z1lcnOw38S6JZYU7I1zfWKZOeJ5ITfEevFL3v-XGKP8QufRO3Naw7yhbuZbw8"/>
+</div>
+<span class="block text-xs font-medium text-on-surface-variant group-hover:text-primary transition-colors">Beach</span>
+</button>
+<!-- 5. Rainy Window -->
+<button class="group text-left space-y-1.5 focus:outline-none" type="button">
+<div class="relative aspect-[16/10] w-full rounded-DEFAULT overflow-hidden border border-primary/10 group-hover:border-primary/30 transition-all">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close-up of raindrops glistening on a dark glass windowpane at night, with soft blurred bokeh city lights in muted emerald and warm amber in the background. Cozy, contemplative rainy evening mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8CFHrEVPyuPtY_pBoQ4BMadN6lQmqiJObFF1RTz-T4KrjM1Y3EPpQ2N4XDag2d_S3OnsKUbFbIaIVDHC0shcj4K5qzBO1e6ABUFuEqRcw8eX3vHywg9q3t_DB1tPbgL3aAKbI9xjVUjASd-OngoDk7HFEZJWAJE2ycIXWLczn2BsY6V46g7q6wlVOC5I-SfBMt65UDMTMPlAbCEqJPK8P0Ou09PLB4UP7mgGhpSwC87fWp5c1y8xqZP_dCIzF5SU"/>
+</div>
+<span class="block text-xs font-medium text-on-surface-variant group-hover:text-primary transition-colors">Rainy Window</span>
+</button>
+<!-- 6. Cozy Café -->
+<button class="group text-left space-y-1.5 focus:outline-none" type="button">
+<div class="relative aspect-[16/10] w-full rounded-DEFAULT overflow-hidden border border-primary/10 group-hover:border-primary/30 transition-all">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A quiet, dimly lit artisan café interior at night with warm pendant lights, dark wooden tables, and soft shadows. Calm, inviting study atmosphere in deep slate and muted warm amber tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDafJPb4egH0ub_QE8eNthh6Hyuv3HwFlc3NSekDXN8bjawWXCR_A9yn_KFvS81kRST5IoSv9UEmqtc_SpePHgOFl8vPC4YihI8O4I2rJcXpj_BhRTAUYueJDksh-6G3zbXz_km6n1he41HrD3cMJMvm8YT2X95VArzTnLMpvnWUe17tjrWFxIJ3I_5ry7jrLsN3JHVVB571-k97oC0LX9Gj6DNs-94m9Xbeg8nwrYUYpvpGPA7W1jR14Ni-y2Q6LE"/>
+</div>
+<span class="block text-xs font-medium text-on-surface-variant group-hover:text-primary transition-colors">Cozy Café</span>
+</button>
+<!-- 7. Cozy Room -->
+<button class="group text-left space-y-1.5 focus:outline-none" type="button">
+<div class="relative aspect-[16/10] w-full rounded-DEFAULT overflow-hidden border border-primary/10 group-hover:border-primary/30 transition-all">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist dark-mode study room at night with a soft desk lamp casting a gentle warm glow over indoor plants and a clean wooden desk. Peaceful, focused evening interior." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP1pOUOHeh72LcgiCiKQtUQ6KJmf_UorKDkg2jPDmQRO5D1pou6W1Z_GdXzz2xkg8MFV_ooIBbxgynzQrGjox4e3ZTf_IYrmcZ5jHk4mAlPAwGJLStVBo1E4SvzMI0igRzeoJSMNgf_w_2rMYeLlITEBYXfbANh9bn8F9OM5724WACe15NOWqd6mp0zR3jVTVGEmVLMx18thjKHCAojfL8xq-8W5lj2kYtnKJPOHbWcKQrZbgkzZo2xzxyQVpK_Zk"/>
+</div>
+<span class="block text-xs font-medium text-on-surface-variant group-hover:text-primary transition-colors">Cozy Room</span>
+</button>
+<!-- 8. City Night -->
+<button class="group text-left space-y-1.5 focus:outline-none" type="button">
+<div class="relative aspect-[16/10] w-full rounded-DEFAULT overflow-hidden border border-primary/10 group-hover:border-primary/30 transition-all">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A calm aerial view of a modern city skyline at night under a deep indigo sky, with soft twinkling window lights and subtle mist. Sleek, tranquil urban dark-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuIyQ18QVNIBdpYGwJpBP7DoqTqPxNtOQJnkIcQdqDxoxxL2Y0iwRdq_24X0Opqtngl7j4LasvTtIZyAqCMTjcKyJPLBOKpeDxBTCC6uGpy6LkYjTFEjIhzL0QOJSZEshdKuHyevMHDqmMHbTbOCfBkKLGTBFNnpYSpcm829ODgBdN0FyrTdDkEnwUkBH06-rvJug5GXa0Vr8VxmbBnIJltvLIxMk-FIhUwPwcR2On6btwFIS6jDRqthJpdd3nCdE"/>
+</div>
+<span class="block text-xs font-medium text-on-surface-variant group-hover:text-primary transition-colors">City Night</span>
+</button>
+</div>
+</section>
+<!-- Custom Image URL -->
+<section class="space-y-2.5">
+<label class="block text-xs font-medium text-on-surface-variant" for="custom-url">Custom image URL</label>
+<div class="flex items-center gap-2">
+<input class="flex-1 bg-surface-container-lowest/50 border border-primary/10 rounded-[10px] px-3.5 py-2.5 text-sm text-primary placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary-container transition-colors" id="custom-url" placeholder="https://..." type="url"/>
+<button class="px-4 py-2.5 rounded-full bg-primary-container text-on-primary-fixed text-xs font-bold hover:bg-primary-fixed-dim active:scale-95 transition-all" type="button">Apply</button>
+</div>
+</section>
+<!-- Overlay Darkness Slider -->
+<section class="space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium text-primary">Overlay darkness</span>
+<span class="font-label text-xs text-primary-container" id="overlay-value">25%</span>
+</div>
+<div class="relative flex items-center h-6">
+<div class="w-full h-1 bg-primary/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" id="overlay-fill" style="width: 25%;"></div>
+</div>
+<input class="absolute inset-0 w-full opacity-0 cursor-pointer" id="overlay-slider" max="80" min="0" type="range" value="25"/>
+<div class="pointer-events-none absolute w-3.5 h-3.5 rounded-full bg-primary-container shadow -translate-x-1/2" id="overlay-thumb" style="left: 25%;"></div>
+</div>
+</section>
+<!-- TIMER Section -->
+<section class="space-y-4 pt-2 border-t border-primary/10">
+<h3 class="font-label text-xs uppercase tracking-[0.15em] text-on-surface-variant">TIMER</h3>
+<!-- 3 Compact Number Steppers -->
+<div class="grid grid-cols-3 gap-2.5">
+<div class="bg-surface-container-lowest/40 border border-primary/10 rounded-[10px] p-2.5 flex flex-col items-center gap-1.5">
+<span class="text-[11px] font-medium text-on-surface-variant">Focus</span>
+<div class="flex items-center gap-2">
+<button class="w-6 h-6 rounded-full bg-primary/10 text-on-surface-variant hover:text-primary flex items-center justify-center text-xs" type="button">-</button>
+<span class="font-label text-sm font-semibold text-primary">25</span>
+<button class="w-6 h-6 rounded-full bg-primary/10 text-on-surface-variant hover:text-primary flex items-center justify-center text-xs" type="button">+</button>
+</div>
+<span class="font-label text-[10px] text-on-surface-variant/70">min</span>
+</div>
+<div class="bg-surface-container-lowest/40 border border-primary/10 rounded-[10px] p-2.5 flex flex-col items-center gap-1.5">
+<span class="text-[11px] font-medium text-on-surface-variant">Short</span>
+<div class="flex items-center gap-2">
+<button class="w-6 h-6 rounded-full bg-primary/10 text-on-surface-variant hover:text-primary flex items-center justify-center text-xs" type="button">-</button>
+<span class="font-label text-sm font-semibold text-primary">5</span>
+<button class="w-6 h-6 rounded-full bg-primary/10 text-on-surface-variant hover:text-primary flex items-center justify-center text-xs" type="button">+</button>
+</div>
+<span class="font-label text-[10px] text-on-surface-variant/70">min</span>
+</div>
+<div class="bg-surface-container-lowest/40 border border-primary/10 rounded-[10px] p-2.5 flex flex-col items-center gap-1.5">
+<span class="text-[11px] font-medium text-on-surface-variant">Long</span>
+<div class="flex items-center gap-2">
+<button class="w-6 h-6 rounded-full bg-primary/10 text-on-surface-variant hover:text-primary flex items-center justify-center text-xs" type="button">-</button>
+<span class="font-label text-sm font-semibold text-primary">15</span>
+<button class="w-6 h-6 rounded-full bg-primary/10 text-on-surface-variant hover:text-primary flex items-center justify-center text-xs" type="button">+</button>
+</div>
+<span class="font-label text-[10px] text-on-surface-variant/70">min</span>
+</div>
+</div>
+<!-- Long break after 4 sessions -->
+<div class="flex items-center justify-between bg-surface-container-lowest/40 border border-primary/10 rounded-[10px] px-3.5 py-2.5">
+<span class="text-sm font-medium text-primary">Long break after 4 sessions</span>
+<div class="flex items-center gap-2.5">
+<button class="w-7 h-7 rounded-full bg-primary/10 text-on-surface-variant hover:text-primary flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="font-label text-sm font-semibold text-primary w-4 text-center">4</span>
+<button class="w-7 h-7 rounded-full bg-primary/10 text-on-surface-variant hover:text-primary flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<!-- Toggle Rows -->
+<div class="space-y-3 pt-1">
+<!-- Auto-start next session (off) -->
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium text-primary">Auto-start next session</span>
+<button aria-checked="false" class="w-11 h-6 rounded-full bg-primary/10 p-0.5 transition-colors flex items-center" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-surface-variant transition-transform"></span>
+</button>
+</div>
+<!-- Sound alert (on, mint) -->
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium text-primary">Sound alert</span>
+<button aria-checked="true" class="w-11 h-6 rounded-full bg-primary-container p-0.5 transition-colors flex items-center justify-end" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary-fixed transition-transform"></span>
+</button>
+</div>
+<!-- Desktop notifications (on, mint) -->
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium text-primary">Desktop notifications</span>
+<button aria-checked="true" class="w-11 h-6 rounded-full bg-primary-container p-0.5 transition-colors flex items-center justify-end" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary-fixed transition-transform"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- Reset all settings -->
+<div class="pt-3 flex justify-center">
+<button class="text-xs font-medium text-error hover:underline active:scale-95 transition-all" type="button">Reset all settings</button>
+</div>
+</div>
+</aside>
+<!-- BottomNavBar (Floating Dock) -->
+<nav aria-label="Primary dock" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-3 py-2 bg-surface-container/45 dark:bg-surface-container/45 backdrop-blur-xl rounded-full border border-outline-variant/20 dark:border-outline-variant/20 shadow-2xl">
+<button aria-label="Music" class="flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant rounded-full p-3 hover:bg-surface-variant/30 dark:hover:bg-surface-variant/30 hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">music_note</span>
+</button>
+<button aria-label="Ambient" class="flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant rounded-full p-3 hover:bg-surface-variant/30 dark:hover:bg-surface-variant/30 hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">forest</span>
+</button>
+<button aria-label="Tasks" class="flex items-center justify-center text-on-surface-variant dark:text-on-surface-variant rounded-full p-3 hover:bg-surface-variant/30 dark:hover:bg-surface-variant/30 hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">check_circle</span>
+</button>
+<button aria-label="Background" class="flex items-center justify-center bg-primary-container/20 dark:bg-primary-container/20 text-primary-container dark:text-primary-container rounded-full p-3 glass-dock-active active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">wallpaper</span>
+</button>
+</nav>
+<script>
+    const slider = document.getElementById('overlay-slider');
+    const fill = document.getElementById('overlay-fill');
+    const thumb = document.getElementById('overlay-thumb');
+    const valLabel = document.getElementById('overlay-value');
+    const bgOverlay = document.getElementById('bg-overlay');
+
+    if (slider) {
+      slider.addEventListener('input', (e) => {
+        const val = e.target.value;
+        const pct = (val / 80) * 100;
+        fill.style.width = `${pct}%`;
+        thumb.style.left = `${pct}%`;
+        valLabel.textContent = `${val}%`;
+        bgOverlay.style.backgroundColor = `rgba(6, 14, 32, ${val / 100})`;
+      });
+    }
+  </script>
+</body></html>
