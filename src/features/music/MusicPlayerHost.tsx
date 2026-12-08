@@ -32,6 +32,7 @@ export function MusicPlayerHost() {
             'glass fixed z-20 flex max-w-[calc(100%-2rem)] items-center gap-2.5 rounded-full py-1 pr-1 pl-3.5 text-sm',
             'left-1/2 -translate-x-1/2 bottom-[calc(max(16px,env(safe-area-inset-bottom))+76px)]',
             'md:bottom-8 md:left-6 md:max-w-xs md:translate-x-0',
+            'short:hidden',
           )}
         >
           <Equalizer playing={reallyPlaying} className={cn(!reallyPlaying && 'opacity-50')} />

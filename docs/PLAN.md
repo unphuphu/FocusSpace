@@ -12,7 +12,7 @@
 
 ## 0. Tiến độ hiện tại (cập nhật 2026-12-08)
 
-**Tổng quan:** M1 ✅ · M2 ✅ (chưa deploy) · M3 ✅ · M4 🟡 phần lớn xong · M5 ⬜ chưa bắt đầu. **259 test pass, coverage 96% lines, JS 95KB gzip.**
+**Tổng quan:** M1 ✅ · M2 ✅ (chưa deploy) · M3 ✅ · M4 ✅ · M5 🟡 đang làm. **259 test pass, coverage 96% lines, JS 95KB gzip.**
 Cách làm: nền móng do lead dựng, sau đó **5 subagent làm song song** 5 tính năng (mỗi agent chỉ sửa thư mục của mình).
 
 | Milestone | Trạng thái | Ghi chú |
@@ -20,8 +20,8 @@ Cách làm: nền móng do lead dựng, sau đó **5 subagent làm song song** 5
 | M1 Design Ready | ✅ Xong | Design System "FocusSpace Zen Glass" + 10/11 màn trên Stitch, export vào `docs/design/`. M5 Stitch không sinh được → dựng theo D6 |
 | M2 Core Focus | ✅ Code xong · ⬜ Deploy | Pomodoro + Todo xong, CI có sẵn. **Chưa kết nối Vercel** nên chưa có URL Production |
 | M3 Soundscape | ✅ Xong | Music + search API + Ambient Mixer (8 âm thanh CC0/Public domain) |
-| M4 Feature Complete | 🟡 Phần lớn xong | Background, Customize, Zen, phím tắt, PWA manifest xong. Còn: kiểm tra mobile ngang, rà a11y |
-| M5 MVP Launch | ⬜ Chưa bắt đầu | |
+| M4 Feature Complete | ✅ Xong | Background, Customize, Zen, phím tắt, PWA, bố cục xoay ngang. Lighthouse 100/100/100 |
+| M5 MVP Launch | 🟡 Đang làm | Lighthouse đạt (desktop và mobile: Performance 100, Accessibility 100, Best Practices 100). Còn: test thiết bị thật, deploy Vercel |
 
 ### Chi tiết từng việc
 
@@ -46,11 +46,15 @@ Cách làm: nền móng do lead dựng, sau đó **5 subagent làm song song** 5
 | 4.1 | Background | ✅ | 37 test. 8 ảnh Unsplash (HTTP 200), crossfade, Ken Burns, min overlay cho ảnh sáng |
 | 4.2 | Settings | ✅ | `TimerSettings` (Customize → tab Timer), nút Reset all settings |
 | 4.3 | Zen + phím tắt | ✅ | Space/R/M/Z/Esc qua registry `registerShortcut` |
-| 4.4 | Mobile ngang, tablet | 🟡 | Bố cục dọc đã kiểm tra bằng ảnh chụp. Chưa kiểm tra xoay ngang |
+| 4.4 | Mobile ngang, tablet | ✅ | Variant `short` (ngang, cao ≤ 500px): timer thu nhỏ, dock dọc bên phải, panel cạnh dock. Đã chụp 844×390, 360×740, 820×1180 |
 | 4.5 | PWA | ✅ | Manifest, icon 192/512/maskable, theme-color |
-| 4.6 | Rà soát a11y | 🟡 | Có aria-label, focus ring, reduced-motion. Chưa chạy Lighthouse/axe |
+| 4.6 | Rà soát a11y | ✅ | Lighthouse Accessibility 100 (desktop + mobile). Sửa nhãn dock khớp chữ hiển thị |
 | 4.7 | So khớp Stitch | 🟡 | Đã chụp desktop 1440×900 + mobile 390×844, sửa độ tương phản nút icon |
-| 5.x | Kiểm thử & phát hành | ⬜ | |
+| 5.1 | Coverage ≥ 70% | ✅ | 96% lines toàn dự án |
+| 5.2 | Checklist thủ công trên thiết bị thật | ⬜ | Cần chủ dự án (iPhone, Android) |
+| 5.3 | Lighthouse | ✅ | 100/100/100 desktop và mobile (bản build local) |
+| 5.4 | Sửa lỗi | 🟡 | Đã sửa: độ tương phản nút icon, bố cục xoay ngang, nhãn dock |
+| 5.5 | README + tag v1.0.0 + deploy | ⬜ | Chờ kết nối Vercel |
 
 ### Việc tồn đọng / cần quyết định
 1. **Vercel**: kết nối repo để có Preview/Production URL (chủ dự án thao tác trên vercel.com).

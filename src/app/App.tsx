@@ -23,9 +23,12 @@ export function App() {
         className={cn(
           'relative z-10 flex flex-1 items-center justify-center px-4 pb-28 transition-transform duration-500 ease-(--ease-spring) md:pb-32',
           panelOpen && 'md:-translate-x-[200px] lg:-translate-x-[220px]',
+          'short:!pb-0 short:pr-20',
         )}
       >
-        <PomodoroTimer />
+        <div className="short:scale-[0.62] short:-my-16">
+          <PomodoroTimer />
+        </div>
       </main>
       <div className={cn('transition-opacity duration-500', zen && 'pointer-events-none opacity-0')}>
         <Dock />

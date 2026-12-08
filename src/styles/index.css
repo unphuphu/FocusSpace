@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 /* Design tokens — single source of truth (TECH_ARCHITECTURE §5) */
+/* Phone in landscape (PRD F7.5) */
+@custom-variant short (@media (orientation: landscape) and (max-height: 500px));
+
 @theme {
   --color-canvas: #090d10;
   --color-glass: rgb(15 23 42 / 0.45);

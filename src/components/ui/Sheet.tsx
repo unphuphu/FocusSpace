@@ -102,12 +102,12 @@ export function Sheet({ open, onClose, title, headerExtra, returnFocusId, childr
           'fixed z-40 flex flex-col transition-transform duration-400 ease-(--ease-spring)',
           isMobile
             ? 'glass-strong inset-x-0 bottom-0 max-h-[85dvh] rounded-t-sheet pb-[max(16px,env(safe-area-inset-bottom))]'
-            : 'glass top-22 right-6 bottom-32 w-[360px] rounded-panel lg:w-[400px]',
+            : 'glass top-22 right-6 bottom-32 w-[360px] rounded-panel lg:w-[400px] short:!top-3 short:!right-22 short:!bottom-3',
           open
             ? 'translate-x-0 translate-y-0'
             : isMobile
               ? 'translate-y-[110%]'
-              : 'translate-x-[calc(100%+48px)]',
+              : 'translate-x-[calc(100%+160px)]',
         )}
       >
         {isMobile && (
