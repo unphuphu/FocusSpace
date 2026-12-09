@@ -41,7 +41,7 @@ Cách làm: nền móng do lead dựng, sau đó **5 subagent làm song song** 5
 | 3.2 | `api/youtube-search.ts` | ✅ | Test 405/400/500/200/429/502, cache 24h |
 | 3.3 | `parseYoutubeUrl` | ✅ | 47 test case |
 | 3.4–3.5 | Player + MusicPanel | ✅ | 100 test (music + api). 6 stream Lofi Girl đã xác minh cho nhúng |
-| 3.6 | 8 file âm thanh | ✅ | 2026-12-09: 7 file (rain, thunder, wind, forest, campfire, ocean, cafe) đổi sang nguồn vibe-space dùng (karthiknvd/noctune, bradtraversy/ambient-sound-mixer); keyboard giữ CC0. Dùng **nguyên file gốc, giống từng byte** (0.6–19MB, chỉ tải khi bật); engine đổi sang stream `<audio>` + GainNode để không tốn RAM. Các bản nén lại trước đó gây ù/giảm chất lượng nên bỏ. ⚠️ Giấy phép gốc chưa xác minh được, xem `public/sounds/CREDITS.md`. **Cần nghe thử bằng tai** |
+| 3.6 | 8 file âm thanh | ✅ | 2026-12-09: 7 file (rain, thunder, wind, forest, campfire, ocean, cafe) đổi sang nguồn vibe-space dùng (karthiknvd/noctune, bradtraversy/ambient-sound-mixer); keyboard giữ CC0. Dùng **nguyên file gốc, giống từng byte** (0.6–19MB, chỉ tải khi bật); engine đổi sang stream `<audio>` + GainNode để không tốn RAM. Các bản nén lại trước đó gây ù/giảm chất lượng nên bỏ. ⚠️ Giấy phép gốc chưa xác minh được, xem `src/features/ambient/audio/CREDITS.md`. **Cần nghe thử bằng tai** |
 | 3.7–3.8 | audioEngine + AmbientPanel | ✅ | 33 test. Web Audio GainNode (chạy được trên iOS), lazy load, preset, mute all |
 | 4.1 | Background | ✅ | 37 test. 8 ảnh Unsplash (HTTP 200), crossfade, Ken Burns, min overlay cho ảnh sáng |
 | 4.2 | Settings | ✅ | `TimerSettings` (Customize → tab Timer), nút Reset all settings |
@@ -129,7 +129,7 @@ Quy ước: ⏱ là số giờ ước tính; 🎨 là việc thiết kế; 💻 
 | 3.3 | 💻🧪 `parseYoutubeUrl` + bộ test (≥ 15 trường hợp: watch, youtu.be, live, shorts, embed, playlist, ID, link sai) | 1 | Test xanh |
 | 3.4 | 💻 `youtubePlayer` wrapper (tải API theo nhu cầu, nocookie, sự kiện, xử lý lỗi rồi chuyển stream kế), `musicStore`, `curatedStreams` (6 stream, **kiểm tra cho phép nhúng**) | 2 | Phát, dừng, chỉnh âm lượng |
 | 3.5 | 💻 `MusicPanel`: Now Playing, danh sách chọn lọc, ô dán link, tìm kiếm (debounce, AbortController, loading/empty/error), ẩn thanh âm lượng trên iOS | 1.5 | F2 đạt P0 |
-| 3.6 | 🎨 Tìm và chuẩn bị **8 file âm thanh CC0/Pixabay**: cắt để lặp liền mạch, nén MP3 128kbps mono ≤ 1MB, ghi `CREDITS.md` | 1.5 | `public/sounds/*` |
+| 3.6 | 🎨 Tìm và chuẩn bị **8 file âm thanh CC0/Pixabay**: cắt để lặp liền mạch, nén MP3 128kbps mono ≤ 1MB, ghi `CREDITS.md` | 1.5 | `src/features/ambient/audio/*` |
 | 3.7 | 💻🧪 `audioEngine` (AudioContext, gain từng âm thanh, master, lazy decode, mở khoá âm thanh khi user tương tác, suspend khi không dùng) kèm test với mock | 1.5 | Engine chạy |
 | 3.8 | 💻 `ambientStore` + `AmbientPanel` (8 âm thanh, master, Mute all, 3 preset, trạng thái loading) | 0.5 | F3 đạt P0 |
 

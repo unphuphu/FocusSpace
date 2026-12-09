@@ -122,7 +122,7 @@ Quy ước độ ưu tiên: **P0** là bắt buộc cho MVP, **P1** là nên có
 | F3.6 | Thanh âm lượng từng âm thanh **hoạt động được trên iOS** (dùng Web Audio API). | P0 |
 | F3.7 | Có **3 preset**: *Rainy Café* (Rain + Café + Thunder nhỏ), *Forest Camp* (Forest + Campfire + Wind), *Ocean Night* (Ocean + Wind). Bấm preset là áp dụng bản mix tương ứng. | P1 |
 | F3.8 | Nhớ bản mix (âm thanh nào bật, mức âm lượng) khi mở lại trang. Âm thanh chỉ phát sau khi user tương tác với trang. | P0 |
-| F3.9 | File âm thanh có giấy phép **CC0 hoặc Pixabay License** (ngoại lệ 2026-12-09: 7 file lấy từ nguồn vibe-space, dùng nguyên file gốc 0.6–19MB, phát dạng stream, xem CREDITS), lưu trong project, mỗi file khoảng 0.5–1MB. Nguồn và giấy phép ghi trong `public/sounds/CREDITS.md`. | P0 |
+| F3.9 | File âm thanh có giấy phép **CC0 hoặc Pixabay License** (ngoại lệ 2026-12-09: 7 file lấy từ nguồn vibe-space, dùng nguyên file gốc 0.6–19MB, phát dạng stream, xem CREDITS), lưu trong project, mỗi file khoảng 0.5–1MB. Nguồn và giấy phép ghi trong `src/features/ambient/audio/CREDITS.md`. | P0 |
 
 ### F4. Hình nền
 

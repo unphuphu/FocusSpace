@@ -7,13 +7,24 @@ export interface SoundDef {
   id: SoundId;
   label: string;
   icon: LucideIcon;
-  /** Public URL of the seamless loop (see public/sounds/CREDITS.md). */
+  /** Content-hashed URL of the loop (see ./audio/CREDITS.md). */
   file: string;
   /** Initial track volume, 0–100. */
   defaultVolume: number;
 }
 
-const soundUrl = (id: string) => `${import.meta.env.BASE_URL}sounds/${id}.mp3`;
+/**
+ * Bundled through Vite so each file gets a content hash in its name (assets/rain-<hash>.mp3).
+ * Swapping a file therefore changes its URL, and long-lived browser caches never serve a stale
+ * sound. (The old fixed /sounds/<id>.mp3 URLs were cached as immutable and kept old audio.)
+ */
+const SOUND_FILES = import.meta.glob<string>('./audio/*.mp3', { eager: true, query: '?url', import: 'default' });
+
+function soundUrl(id: string): string {
+  const url = SOUND_FILES[`./audio/${id}.mp3`];
+  if (!url) throw new Error(`Missing ambient sound file: ${id}.mp3`);
+  return url;
+}
 
 /** The 8 ambient loops (PRD F3.1), in display order. */
 export const SOUNDS: readonly SoundDef[] = [

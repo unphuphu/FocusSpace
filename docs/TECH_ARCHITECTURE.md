@@ -26,7 +26,7 @@ FocusSpace là một **Single Page Application (SPA)** chạy hoàn toàn trên 
 │           ┌──────────────────────────────────┼──────────────────────┐         │
 │           ▼                                  ▼                      ▼         │
 │  YouTube IFrame Player            Web Audio API (AudioContext)   Notification │
-│  (youtube-nocookie.com)           ← /sounds/*.mp3 (same origin)  API          │
+│  (youtube-nocookie.com)           ← /assets/<id>-<hash>.mp3       API          │
 └───────────┬───────────────────────────────────────────────────────────────────┘
             │ GET /api/youtube-search?q=...
             ▼
@@ -82,7 +82,7 @@ FocusSpace/
 │   ├── PRD.md  TECH_ARCHITECTURE.md  PLAN.md
 │   └── design/                    # ảnh chụp và HTML tham chiếu xuất từ Stitch
 ├── public/
-│   ├── sounds/                    # 8 file mp3 + CREDITS.md (nguồn, giấy phép)
+│   ├── (âm thanh: src/features/ambient/audio/, Vite gắn hash vào tên)
 │   ├── icons/                     # PWA icons (192, 512, maskable)
 │   └── chime.mp3                  # âm báo hết giờ
 ├── src/
