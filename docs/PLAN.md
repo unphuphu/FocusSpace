@@ -19,7 +19,7 @@ Cách làm: nền móng do lead dựng, sau đó **5 subagent làm song song** 5
 |---|---|---|
 | M1 Design Ready | ✅ Xong | Design System "FocusSpace Zen Glass" + 10/11 màn trên Stitch, export vào `docs/design/`. M5 Stitch không sinh được → dựng theo D6 |
 | M2 Core Focus | ✅ Code xong · ⬜ Deploy | Pomodoro + Todo xong, CI có sẵn. **Chưa kết nối Vercel** nên chưa có URL Production |
-| M3 Soundscape | ✅ Xong | Music + search API + Ambient Mixer (8 âm thanh CC0/Public domain) |
+| M3 Soundscape | ✅ Xong | Music + search API + Ambient Mixer (7 âm thanh lấy từ nguồn của vibe-space + keyboard CC0) |
 | M4 Feature Complete | ✅ Xong | Background, Customize, Zen, phím tắt, PWA, bố cục xoay ngang. Lighthouse 100/100/100 |
 | M5 MVP Launch | 🟡 Đang làm | Lighthouse đạt (desktop và mobile: Performance 100, Accessibility 100, Best Practices 100). Còn: test thiết bị thật, deploy Vercel |
 
@@ -41,7 +41,7 @@ Cách làm: nền móng do lead dựng, sau đó **5 subagent làm song song** 5
 | 3.2 | `api/youtube-search.ts` | ✅ | Test 405/400/500/200/429/502, cache 24h |
 | 3.3 | `parseYoutubeUrl` | ✅ | 47 test case |
 | 3.4–3.5 | Player + MusicPanel | ✅ | 100 test (music + api). 6 stream Lofi Girl đã xác minh cho nhúng |
-| 3.6 | 8 file âm thanh CC0 | ✅ | Wikimedia Commons, CC0/Public domain, mono 128kbps ≤ 1MB, loop crossfade. Nguồn trong `public/sounds/CREDITS.md`. **Cần nghe thử bằng tai** |
+| 3.6 | 8 file âm thanh | ✅ | 2026-12-09: 7 file (rain, thunder, wind, forest, campfire, ocean, cafe) đổi sang nguồn vibe-space dùng (karthiknvd/noctune, bradtraversy/ambient-sound-mixer); keyboard giữ CC0. Mono 128kbps ≤ 1MB, loop crossfade 3s. ⚠️ Giấy phép gốc chưa xác minh được, xem `public/sounds/CREDITS.md`. **Cần nghe thử bằng tai** |
 | 3.7–3.8 | audioEngine + AmbientPanel | ✅ | 33 test. Web Audio GainNode (chạy được trên iOS), lazy load, preset, mute all |
 | 4.1 | Background | ✅ | 37 test. 8 ảnh Unsplash (HTTP 200), crossfade, Ken Burns, min overlay cho ảnh sáng |
 | 4.2 | Settings | ✅ | `TimerSettings` (Customize → tab Timer), nút Reset all settings |

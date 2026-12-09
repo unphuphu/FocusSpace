@@ -82,7 +82,7 @@ FocusSpace/
 │   ├── PRD.md  TECH_ARCHITECTURE.md  PLAN.md
 │   └── design/                    # ảnh chụp và HTML tham chiếu xuất từ Stitch
 ├── public/
-│   ├── sounds/                    # 8 file mp3 CC0 + CREDITS.md
+│   ├── sounds/                    # 8 file mp3 + CREDITS.md (nguồn, giấy phép)
 │   ├── icons/                     # PWA icons (192, 512, maskable)
 │   └── chime.mp3                  # âm báo hết giờ
 ├── src/
@@ -382,7 +382,7 @@ Khi chạy local: dùng `vercel dev` (chạy cả Vite và function), hoặc `vi
 | ADR-5 | Timer tính theo `endAt` | Trừ dần bằng `setInterval` | Không lệch khi tab chạy ngầm, khôi phục được sau khi tải lại trang |
 | ADR-6 | Mỗi lúc chỉ 1 panel | Nhiều panel nổi cùng lúc | Bố cục gọn, đồng hồ luôn thấy, thiết kế Stitch đơn giản hơn |
 | ADR-7 | HTML Stitch chỉ là tham chiếu | Dán nguyên HTML | Code sạch, tái sử dụng được, đúng token |
-| ADR-8 | Âm thanh CC0 lưu trong project | Hotlink từ GitHub của người khác | Rõ giấy phép, không lo link chết |
+| ADR-8 | Âm thanh lưu trong project (không hotlink) | Hotlink từ GitHub của người khác | Không lo link chết. 2026-12-09: theo yêu cầu chủ dự án, 7 file lấy từ nguồn vibe-space dùng; giấy phép gốc chưa xác minh như CC0, cần thay lại CC0 trước khi thương mại hoá |
 
 ---
 
