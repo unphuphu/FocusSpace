@@ -3,8 +3,13 @@
  *
  *   AudioContext
  *     └── masterGain ── destination
- *           ├── gain[rain]  ← AudioBufferSourceNode(loop) ...
+ *           ├── gain[rain]  ← MediaElementSource ← <audio loop src="rain.mp3">
  *           └── ...
+ *
+ * Sounds are streamed by `<audio>` elements (like the reference site), not decoded into
+ * AudioBuffers: the source files are long, full-quality MP3s (up to 10 min) and decoding
+ * them would need hundreds of MB of RAM. Volume still goes through Web Audio GainNodes,
+ * because `HTMLMediaElement.volume` is read-only on iOS.
  *
  * The engine is declarative: callers hand it the desired mix with `apply()` and it
  * diffs against what is playing. The AudioContext is only created/resumed from
@@ -27,10 +32,11 @@ export interface EngineListener {
 
 export interface EngineOptions {
   createContext?: () => AudioContext;
-  fetchFn?: (url: string) => Promise<Response>;
+  /** Creates the streaming element for a URL. Default: `new Audio(url)`. */
+  createMedia?: (url: string) => HTMLAudioElement;
   /** Resolves a sound id to its URL. */
   resolveUrl: (id: string) => string;
-  /** Extra attempts after a failed fetch/decode. */
+  /** Extra attempts after a failed load. */
   retries?: number;
   retryDelayMs?: number;
   /** Event target for the one-shot "first gesture" unlock listener. */
@@ -62,7 +68,21 @@ export function effectiveGain(track: MixTrack, master: number, muted: boolean): 
 
 interface Track {
   gain: GainNode;
-  source: AudioBufferSourceNode | null;
+  playing: boolean;
+  stopTimer: ReturnType<typeof setTimeout> | null;
+}
+
+interface Media {
+  el: HTMLAudioElement;
+  /** MediaElementSource can only be created once per element; made on first play. */
+  node: MediaElementAudioSourceNode | null;
+}
+
+function defaultMedia(url: string): HTMLAudioElement {
+  const el = new Audio();
+  el.preload = 'auto';
+  el.src = url;
+  return el;
 }
 
 function defaultContext(): AudioContext {
@@ -76,7 +96,7 @@ const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 export function createAudioEngine(opts: EngineOptions) {
   const createContext = opts.createContext ?? defaultContext;
-  const fetchFn = opts.fetchFn ?? ((url: string) => fetch(url));
+  const createMedia = opts.createMedia ?? defaultMedia;
   const retries = opts.retries ?? 1;
   const retryDelayMs = opts.retryDelayMs ?? 800;
   const gestureTarget = opts.gestureTarget === undefined ? (typeof window !== 'undefined' ? window : null) : opts.gestureTarget;
@@ -84,8 +104,8 @@ export function createAudioEngine(opts: EngineOptions) {
   let ctx: AudioContext | null = null;
   let master: GainNode | null = null;
   const tracks = new Map<string, Track>();
-  const buffers = new Map<string, AudioBuffer>();
-  const pending = new Map<string, Promise<AudioBuffer | null>>();
+  const media = new Map<string, Media>();
+  const pending = new Map<string, Promise<Media | null>>();
   let desired: MixState | null = null;
   let listener: EngineListener = {};
   let gestureArmed = false;
@@ -136,21 +156,31 @@ export function createAudioEngine(opts: EngineOptions) {
     GESTURE_EVENTS.forEach((e) => gestureTarget.removeEventListener(e, onGesture, true));
   }
 
-  async function fetchAndDecode(id: string, c: AudioContext): Promise<AudioBuffer> {
-    const res = await fetchFn(opts.resolveUrl(id));
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.arrayBuffer();
-    return c.decodeAudioData(data);
+  /** Resolves once the element can play through, rejects on a media error. */
+  function waitReady(el: HTMLAudioElement): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const done = (fn: () => void) => {
+        el.removeEventListener('canplaythrough', onReady);
+        el.removeEventListener('canplay', onReady);
+        el.removeEventListener('error', onError);
+        fn();
+      };
+      const onReady = () => done(resolve);
+      const onError = () => done(() => reject(new Error(el.error?.message || 'Failed to load sound')));
+      el.addEventListener('canplaythrough', onReady);
+      el.addEventListener('canplay', onReady);
+      el.addEventListener('error', onError);
+      if (el.readyState >= 3) onReady();
+    });
   }
 
   /** Lazy-load a sound once; concurrent callers share the same promise. Failed loads are not cached. */
-  function load(id: string): Promise<AudioBuffer | null> {
-    const cached = buffers.get(id);
+  function load(id: string): Promise<Media | null> {
+    const cached = media.get(id);
     if (cached) return Promise.resolve(cached);
     const inFlight = pending.get(id);
     if (inFlight) return inFlight;
-    const c = ctx;
-    if (!c) return Promise.resolve(null);
+    if (!ctx) return Promise.resolve(null);
 
     listener.onLoading?.(id, true);
     listener.onError?.(id, null);
@@ -159,9 +189,12 @@ export function createAudioEngine(opts: EngineOptions) {
       for (let attempt = 0; attempt <= retries; attempt++) {
         if (attempt > 0) await sleep(retryDelayMs);
         try {
-          const buf = await fetchAndDecode(id, c);
-          buffers.set(id, buf);
-          return buf;
+          const el = createMedia(opts.resolveUrl(id));
+          el.loop = true;
+          await waitReady(el);
+          const m: Media = { el, node: null };
+          media.set(id, m);
+          return m;
         } catch (e) {
           lastErr = e;
         }
@@ -182,38 +215,43 @@ export function createAudioEngine(opts: EngineOptions) {
       const gain = c.createGain();
       gain.gain.value = 0;
       gain.connect(master!);
-      t = { gain, source: null };
+      t = { gain, playing: false, stopTimer: null };
       tracks.set(id, t);
     }
     return t;
   }
 
-  function startSource(id: string, buf: AudioBuffer): void {
+  function startSource(id: string, m: Media): void {
     const c = ctx;
     const want = desired?.sounds[id];
     if (!c || !want?.on) return;
     const t = getTrack(id, c);
-    if (t.source) return;
-    const src = c.createBufferSource();
-    src.buffer = buf;
-    src.loop = true;
-    src.connect(t.gain);
-    src.start();
-    t.source = src;
+    if (t.playing) return;
+    if (t.stopTimer) {
+      clearTimeout(t.stopTimer);
+      t.stopTimer = null;
+    }
+    if (!m.node) {
+      m.node = c.createMediaElementSource(m.el);
+      m.node.connect(t.gain);
+    }
+    t.playing = true;
+    // play() may reject (autoplay) or be missing a promise on old engines; never throw.
+    void Promise.resolve()
+      .then(() => m.el.play())
+      .catch(() => {});
     t.gain.gain.setTargetAtTime(perceptualGain(want.volume), c.currentTime, RAMP_TIME_CONSTANT);
   }
 
-  function stopSource(t: Track, c: AudioContext): void {
-    const src = t.source;
-    if (!src) return;
-    t.source = null;
+  function stopSource(id: string, t: Track, c: AudioContext): void {
+    if (!t.playing) return;
+    t.playing = false;
     t.gain.gain.setTargetAtTime(0, c.currentTime, RAMP_TIME_CONSTANT);
-    src.onended = () => src.disconnect();
-    try {
-      src.stop(c.currentTime + STOP_DELAY_S);
-    } catch {
-      /* already stopped */
-    }
+    if (t.stopTimer) clearTimeout(t.stopTimer);
+    t.stopTimer = setTimeout(() => {
+      t.stopTimer = null;
+      if (!t.playing) media.get(id)?.el.pause();
+    }, STOP_DELAY_S * 1000);
   }
 
   /** Bring the audio graph in line with `state`. Safe to call before unlock (it just remembers). */
@@ -230,15 +268,15 @@ export function createAudioEngine(opts: EngineOptions) {
     for (const [id, want] of Object.entries(state.sounds)) {
       const t = tracks.get(id);
       if (want.on) {
-        if (t?.source) {
+        if (t?.playing) {
           t.gain.gain.setTargetAtTime(perceptualGain(want.volume), c.currentTime, RAMP_TIME_CONSTANT);
           continue;
         }
-        const buf = buffers.get(id);
-        if (buf) startSource(id, buf);
-        else void load(id).then((b) => b && startSource(id, b));
+        const m = media.get(id);
+        if (m) startSource(id, m);
+        else void load(id).then((x) => x && startSource(id, x));
       } else if (t) {
-        stopSource(t, c);
+        stopSource(id, t, c);
       }
     }
 
@@ -260,8 +298,9 @@ export function createAudioEngine(opts: EngineOptions) {
     get context() {
       return ctx;
     },
-    isPlaying: (id: string) => !!tracks.get(id)?.source,
-    isLoaded: (id: string) => buffers.has(id),
+    isPlaying: (id: string) => !!tracks.get(id)?.playing,
+    isLoaded: (id: string) => media.has(id),
+    mediaElement: (id: string) => media.get(id)?.el ?? null,
     trackGain: (id: string) => tracks.get(id)?.gain ?? null,
     get masterGain() {
       return master;
@@ -271,8 +310,13 @@ export function createAudioEngine(opts: EngineOptions) {
     },
     dispose() {
       disarmGesture();
-      tracks.forEach((t) => ctx && stopSource(t, ctx));
+      tracks.forEach((t) => t.stopTimer && clearTimeout(t.stopTimer));
       tracks.clear();
+      media.forEach((m) => {
+        m.el.pause();
+        m.node?.disconnect();
+      });
+      media.clear();
       void ctx?.close().catch(() => {});
       ctx = null;
       master = null;

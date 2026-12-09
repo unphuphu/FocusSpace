@@ -167,13 +167,13 @@ interface PomodoroState {
 ```
 AudioContext
   └── masterGain (GainNode) ── destination
-        ├── gain[rain]     ← AudioBufferSourceNode(loop=true, buffer=rain)
-        ├── gain[campfire] ← AudioBufferSourceNode(loop=true, buffer=campfire)
+        ├── gain[rain]     ← MediaElementSource ← <audio loop src=rain.mp3> (stream)
+        ├── gain[campfire] ← MediaElementSource ← <audio loop src=campfire.mp3>
         └── ...
 ```
 
 - **Mở khoá âm thanh:** chỉ tạo hoặc `resume()` `AudioContext` **bên trong một sự kiện do user tạo ra** (bấm chuột hoặc chạm). Khi khôi phục bản mix đã lưu, engine chờ lần tương tác đầu tiên rồi mới phát.
-- **Lazy load:** `fetch('/sounds/rain.mp3')` → `decodeAudioData` → lưu buffer vào cache trong bộ nhớ. Trong lúc tải, store đặt trạng thái `loading`.
+- **Lazy load:** khi bật lần đầu mới tạo `<audio preload=auto loop>` và chờ `canplay`; phát dạng stream (HTTP range), không decode cả file vào RAM. Mỗi element chỉ tạo `MediaElementSource` một lần. Trong lúc tải, store đặt trạng thái `loading`.
 - **Đổi âm lượng mượt:** dùng `gain.setTargetAtTime(value, ctx.currentTime, 0.05)` để không bị tiếng "lụp bụp".
 - **Âm lượng thực tế** = `trackVolume × master`, với mute tổng tương đương master bằng 0. Âm lượng dùng thang **gần tuyến tính theo cảm nhận** (`v²`) để kéo thanh trượt nghe tự nhiên.
 - **Tạm dừng khi không dùng:** khi không có âm thanh nào bật thì `ctx.suspend()` để tiết kiệm pin.
@@ -382,7 +382,7 @@ Khi chạy local: dùng `vercel dev` (chạy cả Vite và function), hoặc `vi
 | ADR-5 | Timer tính theo `endAt` | Trừ dần bằng `setInterval` | Không lệch khi tab chạy ngầm, khôi phục được sau khi tải lại trang |
 | ADR-6 | Mỗi lúc chỉ 1 panel | Nhiều panel nổi cùng lúc | Bố cục gọn, đồng hồ luôn thấy, thiết kế Stitch đơn giản hơn |
 | ADR-7 | HTML Stitch chỉ là tham chiếu | Dán nguyên HTML | Code sạch, tái sử dụng được, đúng token |
-| ADR-8 | Âm thanh lưu trong project (không hotlink) | Hotlink từ GitHub của người khác | Không lo link chết. 2026-12-09: theo yêu cầu chủ dự án, 7 file lấy từ nguồn vibe-space dùng; giấy phép gốc chưa xác minh như CC0, cần thay lại CC0 trước khi thương mại hoá |
+| ADR-8 | Âm thanh lưu trong project (không hotlink) | Hotlink từ GitHub của người khác | Không lo link chết. 2026-12-09: theo yêu cầu chủ dự án, 7 file lấy từ nguồn vibe-space dùng; giấy phép gốc chưa xác minh như CC0, cần thay lại CC0 trước khi thương mại hoá. File gốc dài (tới 10 phút) nên engine phát dạng stream `<audio>` → MediaElementSource → GainNode thay vì decode AudioBuffer |
 
 ---
 
