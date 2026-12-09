@@ -40,7 +40,7 @@ Cách làm: nền móng do lead dựng, sau đó **5 subagent làm song song** 5
 | 3.1 | YouTube API key | ⬜ | **Cần chủ dự án**: tạo key, thêm `YOUTUBE_API_KEY` vào Vercel |
 | 3.2 | `api/youtube-search.ts` | ✅ | Test 405/400/500/200/429/502, cache 24h |
 | 3.3 | `parseYoutubeUrl` | ✅ | 47 test case |
-| 3.4–3.5 | Player + MusicPanel | ✅ | 100 test (music + api). 6 stream Lofi Girl đã xác minh cho nhúng |
+| 3.4–3.5 | Player + MusicPanel | ✅ | 100 test (music + api). 2026-12-09: danh sách mặc định đổi sang 6 video của vibe-space (đã xác minh cho nhúng); hết video tự chuyển bài; stream cũ đã lưu được đưa về mặc định mới |
 | 3.6 | 8 file âm thanh | ✅ | 2026-12-09: 7 file (rain, thunder, wind, forest, campfire, ocean, cafe) đổi sang nguồn vibe-space dùng (karthiknvd/noctune, bradtraversy/ambient-sound-mixer); keyboard giữ CC0. Dùng **nguyên file gốc, giống từng byte** (0.6–19MB, chỉ tải khi bật); engine đổi sang stream `<audio>` + GainNode để không tốn RAM. Các bản nén lại trước đó gây ù/giảm chất lượng nên bỏ. ⚠️ Giấy phép gốc chưa xác minh được, xem `src/features/ambient/audio/CREDITS.md`. **Cần nghe thử bằng tai** |
 | 3.7–3.8 | audioEngine + AmbientPanel | ✅ | 33 test. Web Audio GainNode (chạy được trên iOS), lazy load, preset, mute all |
 | 4.1 | Background | ✅ | 37 test. 8 ảnh Unsplash (HTTP 200), crossfade, Ken Burns, min overlay cho ảnh sáng |
@@ -182,7 +182,7 @@ Quy ước: ⏱ là số giờ ước tính; 🎨 là việc thiết kế; 💻 
 | T2 | Timer chạy, chuyển sang tab khác 5 phút rồi quay lại thì thời gian đúng | ☐ | ☐ | ☐ |
 | T3 | Tải lại trang khi timer đang chạy thì timer khôi phục đúng | ☐ | ☐ | ☐ |
 | T4 | Hết phiên focus thì có chuông và thông báo, chuyển sang chế độ break; sau 4 phiên thì vào Long Break | ☐ | ☐ | ☐ |
-| T5 | Phát Lofi Girl, chỉnh âm lượng (iOS: thanh âm lượng bị ẩn và có ghi chú) | ☐ | ☐ | ☐ |
+| T5 | Phát video mặc định (1 A.M Study Session), chỉnh âm lượng (iOS: thanh âm lượng bị ẩn và có ghi chú) | ☐ | ☐ | ☐ |
 | T6 | Dán link video, playlist, live; dán link sai thì có báo lỗi | ☐ | ☐ | ☐ |
 | T7 | Tìm "lofi hip hop" ra 10 kết quả, bấm vào thì phát | ☐ | ☐ | ☐ |
 | T8 | Bật Rain + Campfire + Café, chỉnh âm lượng từng cái, lặp không bị khựng | ☐ | ☐ | ☐ |

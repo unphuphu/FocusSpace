@@ -99,7 +99,7 @@ Quy ước độ ưu tiên: **P0** là bắt buộc cho MVP, **P1** là nên có
 
 | ID | Yêu cầu | Ưu tiên |
 |---|---|---|
-| F2.1 | Có danh sách khoảng **6 stream chọn lọc** (lofi, jazz, synthwave, piano…), mỗi stream có thumbnail và tên. Mặc định chọn **Lofi Girl**. | P0 |
+| F2.1 | Có danh sách **6 video chọn lọc**, giống vibe-space-studio (2026-12-09): 1 A.M / 2 A.M Study Session, Cozy Coffee Shop Jazz, Jazz × Lofi Hip Hop, Rainy Day Jazz Café, Meditation - Monoman. Mỗi mục có thumbnail và tên. Mặc định chọn **1 A.M Study Session**. Video thường (không phải live): phát hết thì tự chuyển sang video kế. | P0 |
 | F2.2 | **Không tự phát**: user phải bấm Play, vì trình duyệt chặn autoplay có âm thanh. | P0 |
 | F2.3 | User **dán link YouTube** được: video (`watch?v=`, `youtu.be/`), playlist (`list=`), livestream, hoặc ID video. Link không hợp lệ thì báo lỗi rõ ràng. | P0 |
 | F2.4 | **Tìm kiếm**: user gõ từ khoá rồi nhấn Enter (có debounce 500ms), nhận tối đa **10 kết quả** gồm thumbnail, tiêu đề, kênh. Bấm vào một kết quả là phát ngay. | P0 |

@@ -43,7 +43,7 @@ describe('MusicPanel', () => {
     render(<MusicPanel />);
     expect(screen.getByText(CURATED_STREAMS[0]!.title)).toBeInTheDocument();
     expect(screen.getAllByRole('listitem')).toHaveLength(CURATED_STREAMS.length);
-    expect(screen.getByRole('button', { name: /Lofi Girl/ })).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole('button', { name: /1 A.M Study Session/ })).toHaveAttribute('aria-current', 'true');
     expect(yt.preload).not.toHaveBeenCalled();
     expect(yt.play).not.toHaveBeenCalled();
     act(() => useUiStore.setState({ activePanel: 'music' }));
@@ -54,7 +54,7 @@ describe('MusicPanel', () => {
     render(<MusicPanel />);
     fireEvent.click(screen.getByRole('button', { name: 'Play music' }));
     expect(yt.play).toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: /Jazz Café/ }));
+    fireEvent.click(screen.getByRole('button', { name: /2 A.M Study Session/ }));
     expect(useMusicStore.getState().source).toMatchObject({ videoId: CURATED_STREAMS[1]!.videoId });
     expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled();
   });

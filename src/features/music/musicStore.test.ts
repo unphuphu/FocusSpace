@@ -29,9 +29,10 @@ beforeEach(() => {
 });
 
 describe('defaults & persistence', () => {
-  it('defaults to Lofi Girl, not playing', () => {
+  it('defaults to the first vibe-space video, not playing', () => {
     expect(s().source).toEqual(curated(0));
-    expect(CURATED_STREAMS[0]!.name).toBe('Lofi Girl');
+    expect(CURATED_STREAMS[0]!.videoId).toBe('lTRiuFIWV54');
+    expect(s().source.isLive).toBe(false);
     expect(s().status).toBe('idle');
     expect(s().wantsPlay).toBe(false);
   });
@@ -62,6 +63,37 @@ describe('defaults & persistence', () => {
     expect(s().source).toEqual(curated(0));
     expect(s().volume).toBe(60);
     expect(s().muted).toBe(false);
+  });
+
+  it('resets a saved source from the retired default list to the new default', async () => {
+    const old = { kind: 'video', videoId: 'rFZHOHl-L8A', title: 'old', channel: 'Lofi Girl', isLive: true };
+    localStorage.setItem(STORAGE_KEYS.music, JSON.stringify({ state: { source: old, volume: 40, muted: false }, version: 1 }));
+    await useMusicStore.persist.rehydrate();
+    expect(s().source).toEqual(curated(0));
+    expect(s().volume).toBe(40);
+  });
+});
+
+describe('end of a curated video', () => {
+  it('moves on to the next curated video while playing', () => {
+    s().playSource(curated(1));
+    vi.clearAllMocks();
+    s().handleStatus('ended');
+    expect(s().source).toEqual(curated(2));
+    expect(yt.load).toHaveBeenCalledWith(curated(2), true);
+  });
+
+  it('does nothing for a pasted video or when paused', () => {
+    s().playSource(custom);
+    vi.clearAllMocks();
+    s().handleStatus('ended');
+    expect(s().source).toEqual(custom);
+    expect(yt.load).not.toHaveBeenCalled();
+
+    useMusicStore.setState({ source: curated(0), wantsPlay: false });
+    s().handleStatus('ended');
+    expect(s().source).toEqual(curated(0));
+    expect(yt.load).not.toHaveBeenCalled();
   });
 });
 
@@ -169,7 +201,7 @@ describe('player events', () => {
     s().play();
     s().handleError(150);
     expect(s().source).toEqual(curated(1));
-    expect(s().error).toMatch(/Switched to Jazz Café/);
+    expect(s().error).toMatch(/Switched to 2 A.M Study Session/);
     expect(yt.load).toHaveBeenLastCalledWith(curated(1), true);
   });
 

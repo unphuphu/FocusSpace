@@ -7,26 +7,58 @@ export interface CuratedStream {
   /** Full YouTube title (from oEmbed). */
   title: string;
   channel: string;
+  /** 24/7 live stream (shows the LIVE badge) vs. a regular video that ends. */
+  isLive: boolean;
 }
 
 /**
- * Hand-picked 24/7 streams (PRD F2.1, R2). Easy to edit: each id was checked embeddable via
+ * Default list (PRD F2.1, R2) — the same videos as the reference site vibe-space-studio
+ * (owner's request, 2026-12-09). Each id was checked embeddable via
  * https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json (200 + title).
- * First entry is the default. If one gets removed, the player's onError advances to the next.
+ * First entry is the default. These are regular videos, not live streams: when one ends the
+ * player moves on to the next; if one gets removed, onError advances to the next.
  */
 export const CURATED_STREAMS: readonly CuratedStream[] = [
-  { name: 'Lofi Girl', videoId: 'rFZHOHl-L8A', title: 'lofi hip hop radio 📚 beats to relax/study to', channel: 'Lofi Girl' },
-  { name: 'Jazz Café', videoId: 'A8jDx9TLMQc', title: 'relaxing jazz music 🌹 cozy radio to study/chill to', channel: 'Lofi Girl' },
-  { name: 'Synthwave Radio', videoId: '4xDzrJKXOOY', title: 'synthwave radio 🌌 beats to chill/game to', channel: 'Lofi Girl' },
-  { name: 'Piano Radio', videoId: 'N0snMcR6aaA', title: 'relaxing piano radio 🎹 calm music to focus to', channel: 'Lofi Girl' },
-  { name: 'Chill Guitar', videoId: 'E_XmwjgRLz8', title: 'chill guitar radio 🎸 music to study/relax to', channel: 'Lofi Girl' },
-  { name: 'Gentle Rain', videoId: '-OekvEFm1lo', title: 'gentle rain ambience 🌧 cozy sound to chill to', channel: 'Lofi Girl' },
+  { name: '1 A.M Study Session', videoId: 'lTRiuFIWV54', title: '1 A.M Study Session 📚 [lofi hip hop]', channel: 'Lofi Girl', isLive: false },
+  { name: '2 A.M Study Session', videoId: 'wAPCSnAhhC8', title: '2 A.M Study Session 📚 [lofi hip hop]', channel: 'Lofi Girl', isLive: false },
+  {
+    name: 'Cozy Coffee Shop Jazz',
+    videoId: 'NJuSStkIZBg',
+    title: 'Rainy Jazz Cafe - Slow Jazz Music in Coffee Shop Ambience for Work, Study and Relaxation',
+    channel: 'Coffee Shop Vibes',
+    isLive: false,
+  },
+  { name: 'Jazz × Lofi Hip Hop', videoId: '-R0UYHS8A_A', title: 'Afternoon Jazz 🎷 [jazz lofi]', channel: 'Lofi Girl', isLive: false },
+  {
+    name: 'Rainy Day Jazz Café',
+    videoId: 'c0_ejQQcrwI',
+    title: 'Rainy Night Coffee Shop Ambience with Relaxing Jazz Music and Rain Sounds - 8 Hours',
+    channel: 'Calmed By Nature',
+    isLive: false,
+  },
+  {
+    name: 'Meditation - Monoman',
+    videoId: 'FjHGZj2IjBk',
+    title: 'Meditation - Monoman .beautiful comment section peaceful relaxing soothing [Study Sleep Relax 💖]',
+    channel: 'MONOMAN',
+    isLive: false,
+  },
 ];
+
+/** Streams from the previous default list; a saved source pointing at one is reset to the new default. */
+export const RETIRED_CURATED_IDS: ReadonlySet<string> = new Set([
+  'rFZHOHl-L8A',
+  'A8jDx9TLMQc',
+  '4xDzrJKXOOY',
+  'N0snMcR6aaA',
+  'E_XmwjgRLz8',
+  '-OekvEFm1lo',
+]);
 
 export const thumbnailUrl = (videoId: string) => `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
 
 export function curatedToSource(stream: CuratedStream): MusicSource {
-  return { kind: 'video', videoId: stream.videoId, title: stream.title, channel: stream.channel, isLive: true };
+  return { kind: 'video', videoId: stream.videoId, title: stream.title, channel: stream.channel, isLive: stream.isLive };
 }
 
 export function defaultSource(): MusicSource {

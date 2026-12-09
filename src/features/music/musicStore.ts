@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { persistStorage, STORAGE_KEYS } from '../../shared/storage';
-import { adjacentCurated, curatedIndex, curatedToSource, defaultSource, CURATED_STREAMS } from './curatedStreams';
+import { adjacentCurated, curatedIndex, curatedToSource, defaultSource, CURATED_STREAMS, RETIRED_CURATED_IDS } from './curatedStreams';
 import { isActivelyPlaying } from './selectors';
 import type { MusicSource, PlayerStatus } from './types';
 import * as yt from './youtubePlayer';
@@ -79,6 +79,8 @@ function isValidSource(s: unknown): s is MusicSource {
   return false;
 }
 
+const isRetired = (s: MusicSource) => s.kind === 'video' && RETIRED_CURATED_IDS.has(s.videoId);
+
 export const useMusicStore = create<MusicState>()(
   persist(
     (set, get) => {
@@ -136,12 +138,16 @@ export const useMusicStore = create<MusicState>()(
         toggleMute: () => get().setMuted(!get().muted),
         clearError: () => set({ error: null }),
 
-        handleStatus: (status) =>
+        handleStatus: (status) => {
           set((s) => ({
             status,
             failStreak: status === 'playing' ? 0 : s.failStreak,
             error: status === 'playing' ? null : s.error,
-          })),
+          }));
+          // Curated videos are not 24/7 streams: keep the music going with the next one.
+          const { source, wantsPlay } = get();
+          if (status === 'ended' && wantsPlay && curatedIndex(source) >= 0) skip(1);
+        },
         handleMeta: (meta) =>
           set((s) => {
             const src = s.source;
@@ -182,7 +188,7 @@ export const useMusicStore = create<MusicState>()(
         const p = (persisted ?? {}) as Partial<PersistedMusic>;
         return {
           ...current,
-          source: isValidSource(p.source) ? p.source : current.source,
+          source: isValidSource(p.source) && !isRetired(p.source) ? p.source : current.source,
           volume: typeof p.volume === 'number' ? clampVolume(p.volume) : current.volume,
           muted: typeof p.muted === 'boolean' ? p.muted : current.muted,
         };
