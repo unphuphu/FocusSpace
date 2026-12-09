@@ -41,7 +41,7 @@ Cách làm: nền móng do lead dựng, sau đó **5 subagent làm song song** 5
 | 3.2 | `api/youtube-search.ts` | ✅ | Test 405/400/500/200/429/502, cache 24h |
 | 3.3 | `parseYoutubeUrl` | ✅ | 47 test case |
 | 3.4–3.5 | Player + MusicPanel | ✅ | 100 test (music + api). 6 stream Lofi Girl đã xác minh cho nhúng |
-| 3.6 | 8 file âm thanh | ✅ | 2026-12-09: 7 file (rain, thunder, wind, forest, campfire, ocean, cafe) đổi sang nguồn vibe-space dùng (karthiknvd/noctune, bradtraversy/ambient-sound-mixer); keyboard giữ CC0. Mono 128kbps ≤ 1MB, loop crossfade 3s. ⚠️ Giấy phép gốc chưa xác minh được, xem `public/sounds/CREDITS.md`. **Cần nghe thử bằng tai** |
+| 3.6 | 8 file âm thanh | ✅ | 2026-12-09: 7 file (rain, thunder, wind, forest, campfire, ocean, cafe) đổi sang nguồn vibe-space dùng (karthiknvd/noctune, bradtraversy/ambient-sound-mixer); keyboard giữ CC0. Bản sửa: giữ stereo, không chỉnh âm lượng, MP3 V0, loop 90s (~2–2.6MB/file, chỉ tải khi bật); bản mono+loudnorm trước gây ù. ⚠️ Giấy phép gốc chưa xác minh được, xem `public/sounds/CREDITS.md`. **Cần nghe thử bằng tai** |
 | 3.7–3.8 | audioEngine + AmbientPanel | ✅ | 33 test. Web Audio GainNode (chạy được trên iOS), lazy load, preset, mute all |
 | 4.1 | Background | ✅ | 37 test. 8 ảnh Unsplash (HTTP 200), crossfade, Ken Burns, min overlay cho ảnh sáng |
 | 4.2 | Settings | ✅ | `TimerSettings` (Customize → tab Timer), nút Reset all settings |
